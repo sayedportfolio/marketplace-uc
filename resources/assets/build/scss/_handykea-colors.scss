@@ -1,0 +1,287 @@
+//
+// HandyKea Color Palette
+// Design tokens for HandyKea branding system
+//
+
+// ========================================
+// HANDYKEA BRAND COLORS
+// ========================================
+
+// Kea Green (Primary Brand Color)
+$kea-green-100: #f0f7f3 !default;
+$kea-green-200: #d4e8dc !default;
+$kea-green-300: #b8d9c5 !default;
+$kea-green-400: #9ccaae !default;
+$kea-green-500: #80bb97 !default;
+$kea-green-600: #64ac80 !default;
+$kea-green-700: #4A7C59 !default; // Primary brand color
+$kea-green-800: #3d6548 !default;
+$kea-green-900: #304e37 !default;
+
+// Milford Blue (Secondary Brand Color)
+$milford-blue-100: #f2f4f8 !default;
+$milford-blue-200: #dde3ed !default;
+$milford-blue-300: #c8d2e2 !default;
+$milford-blue-400: #b3c1d7 !default;
+$milford-blue-500: #9eb0cc !default;
+$milford-blue-600: #899fc1 !default;
+$milford-blue-700: #748eb6 !default;
+$milford-blue-800: #5f7dab !default;
+$milford-blue-900: #4a6ca0 !default;
+
+// Forest Blue (Supporting Brand Color)
+$forest-blue-100: #f1f3f6 !default;
+$forest-blue-200: #dae0e8 !default;
+$forest-blue-300: #c3cdda !default;
+$forest-blue-400: #acbacc !default;
+$forest-blue-500: #95a7be !default;
+$forest-blue-600: #7e94b0 !default;
+$forest-blue-700: #6781a2 !default;
+$forest-blue-800: #506e94 !default;
+$forest-blue-900: #395b86 !default;
+
+// Underwing Orange (Accent Color)
+$underwing-orange-100: #fef7f0 !default;
+$underwing-orange-200: #fce8d4 !default;
+$underwing-orange-300: #fad9b8 !default;
+$underwing-orange-400: #f8ca9c !default;
+$underwing-orange-500: #f6bb80 !default;
+$underwing-orange-600: #f4ac64 !default;
+$underwing-orange-700: #f29d48 !default;
+$underwing-orange-800: #f08e2c !default;
+$underwing-orange-900: #ee7f10 !default;
+
+// Beak Yellow (Accent Color)
+$beak-yellow-100: #fefcf0 !default;
+$beak-yellow-200: #fcf6d4 !default;
+$beak-yellow-300: #faf0b8 !default;
+$beak-yellow-400: #f8ea9c !default;
+$beak-yellow-500: #f6e480 !default;
+$beak-yellow-600: #f4de64 !default;
+$beak-yellow-700: #f2d848 !default;
+$beak-yellow-800: #f0d22c !default;
+$beak-yellow-900: #eecc10 !default;
+
+// ========================================
+// FOUNDATION COLORS (Slate Gray)
+// ========================================
+
+// Slate Gray (Text and Background Colors)
+$slate-gray-50: #f8fafc !default;
+$slate-gray-100: #f1f5f9 !default;
+$slate-gray-200: #e2e8f0 !default;
+$slate-gray-300: #cbd5e1 !default;
+$slate-gray-400: #94a3b8 !default;
+$slate-gray-500: #64748b !default;
+$slate-gray-600: #475569 !default;
+$slate-gray-700: #334155 !default;
+$slate-gray-800: #1e293b !default;
+$slate-gray-900: #0f172a !default;
+
+// ========================================
+// STATUS COLORS
+// ========================================
+
+// Red (Errors)
+$handykea-red-11: #dc2626 !default;
+
+// Green (Success)
+$handykea-green-11: #16a34a !default;
+
+// Orange (Warnings)
+$handykea-orange-11: #ea580c !default;
+
+// Yellow (Info)
+$handykea-yellow-11: #ca8a04 !default;
+
+// ========================================
+// HANDYKEA COLOR MAPS
+// ========================================
+
+$handykea-kea-greens: (
+  "100": $kea-green-100,
+  "200": $kea-green-200,
+  "300": $kea-green-300,
+  "400": $kea-green-400,
+  "500": $kea-green-500,
+  "600": $kea-green-600,
+  "700": $kea-green-700,
+  "800": $kea-green-800,
+  "900": $kea-green-900
+) !default;
+
+$handykea-milford-blues: (
+  "100": $milford-blue-100,
+  "200": $milford-blue-200,
+  "300": $milford-blue-300,
+  "400": $milford-blue-400,
+  "500": $milford-blue-500,
+  "600": $milford-blue-600,
+  "700": $milford-blue-700,
+  "800": $milford-blue-800,
+  "900": $milford-blue-900
+) !default;
+
+$handykea-forest-blues: (
+  "100": $forest-blue-100,
+  "200": $forest-blue-200,
+  "300": $forest-blue-300,
+  "400": $forest-blue-400,
+  "500": $forest-blue-500,
+  "600": $forest-blue-600,
+  "700": $forest-blue-700,
+  "800": $forest-blue-800,
+  "900": $forest-blue-900
+) !default;
+
+$handykea-underwing-oranges: (
+  "100": $underwing-orange-100,
+  "200": $underwing-orange-200,
+  "300": $underwing-orange-300,
+  "400": $underwing-orange-400,
+  "500": $underwing-orange-500,
+  "600": $underwing-orange-600,
+  "700": $underwing-orange-700,
+  "800": $underwing-orange-800,
+  "900": $underwing-orange-900
+) !default;
+
+$handykea-beak-yellows: (
+  "100": $beak-yellow-100,
+  "200": $beak-yellow-200,
+  "300": $beak-yellow-300,
+  "400": $beak-yellow-400,
+  "500": $beak-yellow-500,
+  "600": $beak-yellow-600,
+  "700": $beak-yellow-700,
+  "800": $beak-yellow-800,
+  "900": $beak-yellow-900
+) !default;
+
+$handykea-slate-grays: (
+  "50": $slate-gray-50,
+  "100": $slate-gray-100,
+  "200": $slate-gray-200,
+  "300": $slate-gray-300,
+  "400": $slate-gray-400,
+  "500": $slate-gray-500,
+  "600": $slate-gray-600,
+  "700": $slate-gray-700,
+  "800": $slate-gray-800,
+  "900": $slate-gray-900
+) !default;
+
+// ========================================
+// HANDYKEA DESIGN TOKENS
+// ========================================
+
+// Primary brand colors
+$handykea-primary: $kea-green-700 !default;
+$handykea-secondary: $milford-blue-700 !default;
+$handykea-accent: $underwing-orange-700 !default;
+
+// Status colors
+$handykea-success: $handykea-green-11 !default;
+$handykea-danger: $handykea-red-11 !default;
+$handykea-warning: $handykea-orange-11 !default;
+$handykea-info: $handykea-yellow-11 !default;
+
+// Foundation colors
+$handykea-text-primary: $slate-gray-900 !default;
+$handykea-text-secondary: $slate-gray-600 !default;
+$handykea-text-muted: $slate-gray-400 !default;
+$handykea-bg-primary: $slate-gray-50 !default;
+$handykea-bg-secondary: $slate-gray-100 !default;
+$handykea-border-color: $slate-gray-200 !default;
+
+// ========================================
+// CSS CUSTOM PROPERTIES (CSS Variables)
+// ========================================
+
+:root {
+  // Brand Colors
+  --handykea-primary: #{$handykea-primary};
+  --handykea-secondary: #{$handykea-secondary};
+  --handykea-accent: #{$handykea-accent};
+  
+  // Kea Green Variants
+  --kea-green-100: #{$kea-green-100};
+  --kea-green-200: #{$kea-green-200};
+  --kea-green-300: #{$kea-green-300};
+  --kea-green-400: #{$kea-green-400};
+  --kea-green-500: #{$kea-green-500};
+  --kea-green-600: #{$kea-green-600};
+  --kea-green-700: #{$kea-green-700};
+  --kea-green-800: #{$kea-green-800};
+  --kea-green-900: #{$kea-green-900};
+  
+  // Milford Blue Variants
+  --milford-blue-100: #{$milford-blue-100};
+  --milford-blue-200: #{$milford-blue-200};
+  --milford-blue-300: #{$milford-blue-300};
+  --milford-blue-400: #{$milford-blue-400};
+  --milford-blue-500: #{$milford-blue-500};
+  --milford-blue-600: #{$milford-blue-600};
+  --milford-blue-700: #{$milford-blue-700};
+  --milford-blue-800: #{$milford-blue-800};
+  --milford-blue-900: #{$milford-blue-900};
+  
+  // Forest Blue Variants
+  --forest-blue-100: #{$forest-blue-100};
+  --forest-blue-200: #{$forest-blue-200};
+  --forest-blue-300: #{$forest-blue-300};
+  --forest-blue-400: #{$forest-blue-400};
+  --forest-blue-500: #{$forest-blue-500};
+  --forest-blue-600: #{$forest-blue-600};
+  --forest-blue-700: #{$forest-blue-700};
+  --forest-blue-800: #{$forest-blue-800};
+  --forest-blue-900: #{$forest-blue-900};
+  
+  // Underwing Orange Variants
+  --underwing-orange-100: #{$underwing-orange-100};
+  --underwing-orange-200: #{$underwing-orange-200};
+  --underwing-orange-300: #{$underwing-orange-300};
+  --underwing-orange-400: #{$underwing-orange-400};
+  --underwing-orange-500: #{$underwing-orange-500};
+  --underwing-orange-600: #{$underwing-orange-600};
+  --underwing-orange-700: #{$underwing-orange-700};
+  --underwing-orange-800: #{$underwing-orange-800};
+  --underwing-orange-900: #{$underwing-orange-900};
+  
+  // Beak Yellow Variants
+  --beak-yellow-100: #{$beak-yellow-100};
+  --beak-yellow-200: #{$beak-yellow-200};
+  --beak-yellow-300: #{$beak-yellow-300};
+  --beak-yellow-400: #{$beak-yellow-400};
+  --beak-yellow-500: #{$beak-yellow-500};
+  --beak-yellow-600: #{$beak-yellow-600};
+  --beak-yellow-700: #{$beak-yellow-700};
+  --beak-yellow-800: #{$beak-yellow-800};
+  --beak-yellow-900: #{$beak-yellow-900};
+  
+  // Slate Gray Variants
+  --slate-gray-50: #{$slate-gray-50};
+  --slate-gray-100: #{$slate-gray-100};
+  --slate-gray-200: #{$slate-gray-200};
+  --slate-gray-300: #{$slate-gray-300};
+  --slate-gray-400: #{$slate-gray-400};
+  --slate-gray-500: #{$slate-gray-500};
+  --slate-gray-600: #{$slate-gray-600};
+  --slate-gray-700: #{$slate-gray-700};
+  --slate-gray-800: #{$slate-gray-800};
+  --slate-gray-900: #{$slate-gray-900};
+  
+  // Status Colors
+  --handykea-success: #{$handykea-success};
+  --handykea-danger: #{$handykea-danger};
+  --handykea-warning: #{$handykea-warning};
+  --handykea-info: #{$handykea-info};
+  
+  // Foundation Colors
+  --handykea-text-primary: #{$handykea-text-primary};
+  --handykea-text-secondary: #{$handykea-text-secondary};
+  --handykea-text-muted: #{$handykea-text-muted};
+  --handykea-bg-primary: #{$handykea-bg-primary};
+  --handykea-bg-secondary: #{$handykea-bg-secondary};
+  --handykea-border-color: #{$handykea-border-color};
+}

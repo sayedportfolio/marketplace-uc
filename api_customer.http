@@ -1,0 +1,502 @@
+### HandyKea — Customer App API Collection
+### Use with REST Client extension (VS Code)
+
+@baseUrl = https://stage.uc-clone-admin.nexsy.tech
+@contentType = application/json
+@token = 00jv1ojqmg0Fv3dD2YL0xcwRDsPfiYQA7KbbXiZdcv2zCAAndxeN43NlpcU8
+
+
+###############################################################################
+# 1. APP INIT (call on launch)
+###############################################################################
+
+### Get App Settings
+# Response includes milestone info: { "milestone": { "mode": true, "current": 3, "name": "..." } }
+# Store milestone.current to gate features in UI before making API calls.
+GET {{baseUrl}}/api/settings
+
+###
+
+### Get Translations
+GET {{baseUrl}}/api/translations?locale=en
+
+###
+
+### Get Supported Locales
+GET {{baseUrl}}/api/supported_locales
+
+###
+
+### Get Enabled Modules
+GET {{baseUrl}}/api/modules
+
+
+###############################################################################
+# 2. AUTHENTICATION
+###############################################################################
+
+### Login
+POST {{baseUrl}}/api/login
+Content-Type: {{contentType}}
+
+{
+  "email": "customer@example.com",
+  "password": "SecurePass123",
+  "device_token": "fcm_token_here"
+}
+
+###
+
+### Logout
+GET {{baseUrl}}/api/logout?api_token={{token}}
+
+###
+
+### Send Password Reset Link
+POST {{baseUrl}}/api/send_reset_link_email
+Content-Type: {{contentType}}
+
+{
+  "email": "customer@example.com"
+}
+
+
+###############################################################################
+# 3. CUSTOMER REGISTRATION (4-Step OTP Flow)
+###############################################################################
+
+### Step 1 — Start Registration
+# Password: min 8 chars, uppercase, lowercase, number required
+# postal_code is optional (profile only, not used for service discovery)
+POST {{baseUrl}}/api/auth/register/start
+Content-Type: {{contentType}}
+
+{
+  "first_name": "Jane",
+  "last_name": "Doe",
+  "email": "jane@example.com",
+  "password": "SecurePass123",
+  "confirm_password": "SecurePass123",
+  "date_of_birth": "1995-08-20",
+  "gender": "female",
+  "postal_code": "1010"
+}
+
+###
+
+### Step 2 — Verify Email OTP
+# Max 3 attempts. OTP expires in 10 minutes.
+POST {{baseUrl}}/api/auth/register/verify-email-otp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "757d127f-0211-4b19-8ee5-909efa5ff604",
+  "otp": "123456"
+}
+
+###
+
+### Step 3 — Submit Phone Number
+POST {{baseUrl}}/api/auth/register/submit-phone
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "757d127f-0211-4b19-8ee5-909efa5ff604",
+  "country_code": "+64",
+  "phone_number": "211234567"
+}
+
+###
+
+### Step 4 — Verify Phone OTP & Create Account
+# Response: { "user": { ... }, "access_token": "...", "registration_complete": true }
+POST {{baseUrl}}/api/auth/register/verify-phone-otp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "757d127f-0211-4b19-8ee5-909efa5ff604",
+  "otp": "123456"
+}
+
+###
+
+### Resend OTP
+# otp_type: "email" or "phone"
+# Can resend after 9 minutes or if max attempts (3) exceeded
+POST {{baseUrl}}/api/auth/register/resend-otp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "757d127f-0211-4b19-8ee5-909efa5ff604",
+  "otp_type": "email"
+}
+
+
+###############################################################################
+# 4. PROFILE MANAGEMENT
+###############################################################################
+
+### Get Authenticated User
+GET {{baseUrl}}/api/user
+Authorization: Bearer {{token}}
+
+###
+
+### Update Profile
+PUT {{baseUrl}}/api/user
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "name": "Jane Doe",
+  "phone_number": "211234567"
+}
+
+###
+
+### Change Password
+PUT {{baseUrl}}/api/user/password
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "current_password": "SecurePass123",
+  "password": "NewPass456",
+  "password_confirmation": "NewPass456"
+}
+
+###
+
+### Update User by ID (device token update)
+POST {{baseUrl}}/api/users/53
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "device_token": "new_fcm_token"
+}
+
+###
+
+### Delete Account
+DELETE {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 5. ADDRESS BOOK
+# lat/lng come from Google Maps SDK (Places Autocomplete or map pin).
+# These are used for service discovery — customer does NOT type them manually.
+###############################################################################
+
+### List Addresses
+GET {{baseUrl}}/api/addresses
+Authorization: Bearer {{token}}
+
+###
+
+### Get Address by ID
+GET {{baseUrl}}/api/addresses/1
+Authorization: Bearer {{token}}
+
+###
+
+### Create Address
+POST {{baseUrl}}/api/addresses
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "address": "123 Queen St, Auckland CBD",
+  "latitude": -36.8485,
+  "longitude": 174.7633,
+  "description": "Home"
+}
+
+###
+
+### Update Address
+PUT {{baseUrl}}/api/addresses/28
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "address": "456 New St, Auckland",
+  "latitude": -36.8600,
+  "longitude": 174.7700,
+  "description": "Work"
+}
+
+###
+
+### Delete Address
+DELETE {{baseUrl}}/api/addresses/28
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 6. SERVICE DISCOVERY
+###############################################################################
+
+# ─── GEOGRAPHY ────────────────────────────────────────────────────────────────
+
+### Get All States
+GET {{baseUrl}}/api/geography/states
+
+###
+
+### Get Districts by State
+GET {{baseUrl}}/api/geography/states/1/districts
+
+###
+
+### Get Cities by District
+GET {{baseUrl}}/api/geography/districts/1/cities
+
+###
+
+### Search Cities
+GET {{baseUrl}}/api/geography/cities/search?q=Auckland
+
+###
+
+### Get All Geography Data
+GET {{baseUrl}}/api/geography/all
+
+# ─── CATEGORIES ───────────────────────────────────────────────────────────────
+
+### Get All Categories
+GET {{baseUrl}}/api/categories
+
+###
+
+### Get Category by ID
+GET {{baseUrl}}/api/categories/1
+
+# ─── SERVICES ─────────────────────────────────────────────────────────────────
+
+### Get All Services
+GET {{baseUrl}}/api/e_services
+
+###
+
+### Get Services by Category
+GET {{baseUrl}}/api/e_services?search=category_id:1&searchFields=category_id:=
+
+###
+
+### Get Service by ID
+GET {{baseUrl}}/api/e_services/41
+
+###
+
+### Get Service Questions (for booking wizard)
+GET {{baseUrl}}/api/services/41/questions
+
+###
+
+### Get Service Attributes
+GET {{baseUrl}}/api/services/41/attributes
+
+# ─── SEARCH ───────────────────────────────────────────────────────────────────
+
+### Search Services (keyword only)
+# Rate limit: 60 requests/min
+# Results ranked by relevance, max 50, cached 5 minutes
+GET {{baseUrl}}/api/search?query=plumbing
+
+###
+
+### Search with Category Filter
+GET {{baseUrl}}/api/search?query=plumbing&category_id=1
+
+###
+
+### Search with Pincode Filter
+GET {{baseUrl}}/api/search?query=plumbing&pincode=1010
+
+###
+
+### Search with All Filters
+GET {{baseUrl}}/api/search?query=plumbing&category_id=1&pincode=1010
+
+
+###############################################################################
+# 7. PROVIDER LISTING
+# lat/lng come from the customer's selected address (GET /api/addresses)
+# Providers are matched if any of their service pincode centroids
+# are within their availability_range (default 25km) of the customer's lat/lng.
+# Results sorted by distance (nearest first).
+###############################################################################
+
+### List Providers for a Service (near customer location)
+# Rate limit: 30 requests/min
+POST {{baseUrl}}/api/services/41/providers
+Content-Type: {{contentType}}
+
+{
+  "lat": -36.8485,
+  "lng": 174.7633,
+  "min_price": 50,
+  "max_price": 200,
+  "min_rating": 4.0,
+  "page": 1,
+  "per_page": 20
+}
+
+###
+
+### Get All Providers (public list)
+GET {{baseUrl}}/api/e_providers
+
+###
+
+### Get Provider by ID
+GET {{baseUrl}}/api/e_providers/12
+
+###
+
+### Get Provider Availability
+GET {{baseUrl}}/api/availability_hours/12?date=2026-04-10
+
+###
+
+### Get Provider Reviews
+GET {{baseUrl}}/api/e_service_reviews?search=e_provider_id:12&searchFields=e_provider_id:=
+
+###
+
+### Get Provider Awards
+GET {{baseUrl}}/api/awards?search=e_provider_id:12&searchFields=e_provider_id:=
+
+###
+
+### Get Provider Experiences
+GET {{baseUrl}}/api/experiences?search=e_provider_id:12&searchFields=e_provider_id:=
+
+
+###############################################################################
+# 8. BOOKINGS (Milestone 3+)
+###############################################################################
+
+### Price Calculation
+POST {{baseUrl}}/api/bookings/calculate-price
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "e_service_id": 41,
+  "e_provider_id": 12,
+  "quantity": 2
+}
+
+###
+
+### Price Breakdown
+POST {{baseUrl}}/api/bookings/price-breakdown
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "e_service_id": 41,
+  "e_provider_id": 12,
+  "quantity": 2
+}
+
+###
+
+### Get Booking Statuses
+GET {{baseUrl}}/api/booking_statuses
+
+
+###############################################################################
+# 9. NOTIFICATIONS
+###############################################################################
+
+### Get All Notifications
+GET {{baseUrl}}/api/notifications
+Authorization: Bearer {{token}}
+
+###
+
+### Get Unread Count
+GET {{baseUrl}}/api/notifications/count
+Authorization: Bearer {{token}}
+
+###
+
+### Mark as Read
+PUT {{baseUrl}}/api/notifications/1
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "read_at": true
+}
+
+###
+
+### Delete Notification
+DELETE {{baseUrl}}/api/notifications/1
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 10. MISC PUBLIC ENDPOINTS
+###############################################################################
+
+### Get All Slides
+GET {{baseUrl}}/api/slides
+
+###
+
+### Get All Currencies
+GET {{baseUrl}}/api/currencies
+
+###
+
+### Get All FAQs
+GET {{baseUrl}}/api/faqs
+
+###
+
+### Get FAQ Categories
+GET {{baseUrl}}/api/faq_categories
+
+###
+
+### Get Custom Pages
+GET {{baseUrl}}/api/custom_pages
+
+###
+
+### Get Galleries
+GET {{baseUrl}}/api/galleries
+
+###
+
+### Get Pincodes
+GET {{baseUrl}}/api/pincodes
+
+
+###############################################################################
+# NOTES
+###############################################################################
+
+# Token: returned from /api/auth/register/verify-phone-otp or /api/login
+# Dev OTP: 123456 | Logs: storage/logs/laravel.log
+
+# Response structure:
+# { "success": true, "status_code": 200, "message": "...", "data": { } }
+
+# Milestone / Feature Gating:
+# GET /api/settings → data.milestone = { "mode": true, "current": 3, "name": "..." }
+# Disabled endpoint response (HTTP 403):
+# { "success": false, "code": "FEATURE_COMING_SOON", "message": "...",
+#   "current_milestone": 3, "milestone_name": "Booking & Scheduling", "data": null }
+# → Show "Coming Soon" screen when code === "FEATURE_COMING_SOON"
+
+# HTTP Status Codes:
+# 200 OK | 201 Created | 400 Bad Request | 401 Unauthorized
+# 403 Forbidden/Coming Soon | 404 Not Found | 422 Validation Failed
+# 429 Too Many Requests | 500 Server Error

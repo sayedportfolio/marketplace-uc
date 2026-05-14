@@ -1,0 +1,602 @@
+### HandyKea — Provider App API Collection
+### Use with REST Client extension (VS Code)
+
+@baseUrl = https://stage.uc-clone-admin.nexsy.tech
+@contentType = application/json
+@token = 9j8OHfbMRWkvFBA0cE7vKQX3pR7EHdc1GBLObzkMhsF2h5RqiCIJoDJrviN6
+
+
+###############################################################################
+# 1. APP INIT (call on launch)
+###############################################################################
+
+### Get App Settings
+# Response includes milestone info: { "milestone": { "mode": true, "current": 3, "name": "..." } }
+GET {{baseUrl}}/api/settings
+
+###
+
+### Get Translations
+GET {{baseUrl}}/api/translations?locale=en
+
+###
+
+### Get Supported Locales
+GET {{baseUrl}}/api/supported_locales
+
+###
+
+### Get Enabled Modules
+GET {{baseUrl}}/api/modules
+
+
+###############################################################################
+# 2. AUTHENTICATION
+###############################################################################
+
+### Login
+POST {{baseUrl}}/api/provider/login
+Content-Type: {{contentType}}
+
+{
+  "email": "provider@example.com",
+  "password": "SecurePass123",
+  "device_token": "fcm_token_here"
+}
+
+###
+
+### Logout
+GET {{baseUrl}}/api/logout?api_token={{token}}
+
+###
+
+### Send Password Reset Link
+POST {{baseUrl}}/api/send_reset_link_email
+Content-Type: {{contentType}}
+
+{
+  "email": "provider@example.com"
+}
+
+
+###############################################################################
+# 3. PROVIDER REGISTRATION (4-Step OTP Flow)
+# provider_type is LOCKED at registration — cannot be changed later.
+###############################################################################
+
+### Step 1 — Create Account Request
+# provider_type: "individual" or "business"
+# Password: min 8 chars, uppercase, lowercase, number required
+# Age: must be 18+
+POST {{baseUrl}}/api/provider/register/createAccountRequest
+Content-Type: {{contentType}}
+
+{
+  "first_name": "John",
+  "last_name": "Smith",
+  "email": "john@example.com",
+  "password": "SecurePass123",
+  "confirm_password": "SecurePass123",
+  "date_of_birth": "1990-05-15",
+  "gender": "male",
+  "provider_type": "individual"
+}
+
+###
+
+### Step 2 — Verify Email OTP
+# Max 3 attempts. OTP expires in 10 minutes.
+POST {{baseUrl}}/api/provider/register/verifyEmailOtp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "f42cb44c-0dac-49c9-a5ce-38ff5d9c59f2",
+  "otp": "123456"
+}
+
+###
+
+### Step 3 — Submit Phone Number
+POST {{baseUrl}}/api/provider/register/submit-phone
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "f42cb44c-0dac-49c9-a5ce-38ff5d9c59f2",
+  "country_code": "+64",
+  "phone_number": "211234567"
+}
+
+###
+
+### Step 4 — Verify Phone OTP & Create Account
+# Response: { "user": { ... }, "provider_id": 5, "access_token": "..." }
+POST {{baseUrl}}/api/provider/register/verify-phone-otp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "f42cb44c-0dac-49c9-a5ce-38ff5d9c59f2",
+  "otp": "123456"
+}
+
+###
+
+### Resend OTP
+# otp_type: "email" or "phone"
+POST {{baseUrl}}/api/provider/register/resend-otp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "f42cb44c-0dac-49c9-a5ce-38ff5d9c59f2",
+  "otp_type": "email"
+}
+
+
+###############################################################################
+# 4. ONBOARDING — PROGRESS CHECK
+# Call GET /api/provider/onboarding/progress on every app open.
+# Use can_submit to know when all steps + Persona are done.
+###############################################################################
+
+### Get Onboarding Progress
+# Returns 5-step checklist status + identity_verification status + can_submit flag
+GET {{baseUrl}}/api/provider/onboarding/progress
+Authorization: Bearer {{token}}
+
+###
+
+### Get Onboarding Status
+GET {{baseUrl}}/api/provider/onboarding/status
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 5. ONBOARDING — SCREEN 1: Work Location
+# Provider selects their city. Backend returns average earning for that area.
+###############################################################################
+
+### Get Available Cities
+GET {{baseUrl}}/api/provider/getAvailableWorkLocation
+Authorization: Bearer {{token}}
+
+###
+
+### Submit Work Location
+# Response: { "averageEarningAmount": 2500 }
+POST {{baseUrl}}/api/provider/submitWorkLocation
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "workLocationId": 1
+}
+
+
+###############################################################################
+# 6. ONBOARDING — SCREEN 2: Skills Selection
+# Provider selects services they offer and sets hourly rate.
+# Completing this marks name_your_price checklist step as done.
+###############################################################################
+
+### Get Available Skills (grouped by category)
+GET {{baseUrl}}/api/provider/getAvailableSkills
+Authorization: Bearer {{token}}
+
+###
+
+### Get Skill Details
+GET {{baseUrl}}/api/provider/getSkillDetails/41
+Authorization: Bearer {{token}}
+
+###
+
+### Save Selected Skills
+POST {{baseUrl}}/api/provider/saveSelectedSkills
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "selected_skills": [
+    { "skill_id": 41, "hourly_rate": 80 },
+    { "skill_id": 42, "hourly_rate": 60 }
+  ]
+}
+
+
+###############################################################################
+# 7. ONBOARDING — DASHBOARD CHECKLIST
+# Any order. All 5 must be complete + Persona approved before submitting.
+###############################################################################
+
+# ─── Step 1: Upload Profile Photo ─────────────────────────────────────────────
+
+### Upload Profile Photo (multipart, max 5MB, JPEG/PNG/JPG)
+POST {{baseUrl}}/api/provider/profile-photo
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="photo"; filename="profile.jpg"
+Content-Type: image/jpeg
+
+< ./profile.jpg
+------FormBoundary--
+
+###
+
+### Get Profile Photo
+GET {{baseUrl}}/api/provider/profile-photo
+Authorization: Bearer {{token}}
+
+###
+
+### Delete Profile Photo
+DELETE {{baseUrl}}/api/provider/profile-photo
+Authorization: Bearer {{token}}
+
+# ─── Step 2: Set Up Direct Deposit ────────────────────────────────────────────
+# Fields differ by provider_type (locked at registration).
+# Submitting wrong business_type returns 403.
+
+### Tax & Banking — Individual
+PUT {{baseUrl}}/api/provider/tax-banking
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "ird_number": "123-456-789",
+  "bank_account": "12-3456-7890123-00",
+  "billing_address": {
+    "address": "123 Main St",
+    "city": "Auckland",
+    "postal_code": "1010",
+    "country": "New Zealand"
+  }
+}
+
+###
+
+### Tax & Banking — Business
+PUT {{baseUrl}}/api/provider/tax-banking
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "trading_name": "Smith Services Ltd",
+  "gst_number": "123-456-789",
+  "business_bank_account": "12-3456-7890123-00",
+  "business_billing_address": {
+    "address": "123 Main St",
+    "city": "Auckland",
+    "postal_code": "1010",
+    "country": "New Zealand"
+  }
+}
+
+# ─── Step 3: Set Work Area (Pincodes) ─────────────────────────────────────────
+# Each pincode has a lat/lng centroid — returned in all 3 endpoints below.
+# Use latitude/longitude to render map markers + radius circle on the Work Area screen.
+# Customers within availability_range (radius) of any pincode centroid will see this provider.
+
+### Get Pincodes for Selected City
+# Response: [{ id, pincode, area_name, latitude, longitude }]
+GET {{baseUrl}}/api/provider/cities/1/pincodes
+Authorization: Bearer {{token}}
+
+###
+
+### Update Service Pincodes
+# Each pincode has its own radius_km — provider can serve different areas with different ranges.
+# Response includes updated pincodes with lat/lng + radius_km for immediate map re-render.
+PUT {{baseUrl}}/api/provider/service-pincodes
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "pincodes": [
+    { "id": 2, "radius_km": 10 },
+    { "id": 5, "radius_km": 25 },
+    { "id": 8, "radius_km": 15 }
+  ]
+}
+
+###
+
+### Get Service Pincodes
+# Response: { provider_id, pincodes: [{ id, pincode, area_name, city, latitude, longitude }] }
+GET {{baseUrl}}/api/provider/service-pincodes
+Authorization: Bearer {{token}}
+
+# ─── Step 4: Set Availability ──────────────────────────────────────────────────
+
+### Create Availability Hour
+POST {{baseUrl}}/api/provider/availability_hours
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "day": "Monday",
+  "start_at": "09:00",
+  "end_at": "17:00",
+  "is_day_off": false
+}
+
+###
+
+### Update Availability Hour
+PUT {{baseUrl}}/api/provider/availability_hours/67
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "start_at": "08:00",
+  "end_at": "18:00"
+}
+
+###
+
+### Delete Availability Hour
+DELETE {{baseUrl}}/api/provider/availability_hours/65
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 8. IDENTITY VERIFICATION (Persona)
+# MANDATORY before submitting for review.
+# Open verification_url in a WebView. Poll status after WebView closes.
+###############################################################################
+
+### Start Identity Verification
+# Response: { "verification_url": "https://...", "inquiry_id": "inq_xxx", "status": "pending" }
+POST {{baseUrl}}/api/provider/verification/start
+Authorization: Bearer {{token}}
+
+###
+
+### Check Verification Status
+# status: not_started | pending | submitted | approved | declined | failed
+POST {{baseUrl}}/api/provider/verification/status
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 9. DOCUMENT UPLOAD (supporting docs)
+###############################################################################
+
+### Upload Document
+POST {{baseUrl}}/api/provider/documents
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="document_type"
+
+government_id_front
+------FormBoundary
+Content-Disposition: form-data; name="file"; filename="id_front.jpg"
+Content-Type: image/jpeg
+
+< ./id_front.jpg
+------FormBoundary--
+
+###
+
+### Get Provider Documents
+GET {{baseUrl}}/api/provider/documents
+Authorization: Bearer {{token}}
+
+###
+
+### Delete Document
+DELETE {{baseUrl}}/api/provider/documents/1
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 10. SUBMIT FOR REVIEW
+# Requirements: all 5 checklist steps complete + Persona approved
+# After submit → app_state = "pending_approval" → show waiting screen
+###############################################################################
+
+### Submit Onboarding
+POST {{baseUrl}}/api/provider/onboarding/submit
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "terms_accepted": true,
+  "privacy_accepted": true
+}
+
+
+###############################################################################
+# 11. VERIFICATION STATUS & APP STATE
+# Single source of truth for screen routing. Poll after submit and on app open.
+#
+# app_state values → screen:
+#   onboarding            → onboarding checklist
+#   pending_approval      → "Coming Soon" / waiting screen
+#   approved              → provider dashboard
+#   rejected              → rejection screen (show rejection_reason)
+#   suspended             → suspended screen
+#   re_verification_required → re-verification screen
+###############################################################################
+
+### Get Verification Status
+GET {{baseUrl}}/api/provider/verification-status
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 12. RESUBMISSION (after rejection)
+# Admin must allow resubmission first. Max 3 times.
+# Persona must be approved before resubmitting.
+###############################################################################
+
+### Get Resubmission Status
+GET {{baseUrl}}/api/provider/resubmission-status
+Authorization: Bearer {{token}}
+
+###
+
+### Resubmit Application
+POST {{baseUrl}}/api/provider/resubmit-application
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 13. RE-VERIFICATION (after admin request)
+# Persona must be approved before submitting.
+###############################################################################
+
+### Submit Re-verification
+POST {{baseUrl}}/api/provider/submit-reverification
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 14. PROVIDER DASHBOARD (approved providers only)
+###############################################################################
+
+### Provider Dashboard
+GET {{baseUrl}}/api/provider/dashboard
+Authorization: Bearer {{token}}
+
+###
+
+### Get Provider Profile
+GET {{baseUrl}}/api/e_providers/me
+Authorization: Bearer {{token}}
+
+###
+
+### Update Provider Profile
+PUT {{baseUrl}}/api/e_providers/me
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "name": "John Smith",
+  "description": "Professional plumber with 10 years experience",
+  "phone_number": "211234567",
+  "availability_range": 25
+}
+
+###
+
+### Get Provider User
+GET {{baseUrl}}/api/provider/user
+Authorization: Bearer {{token}}
+
+###
+
+### Get Provider Services
+GET {{baseUrl}}/api/provider/e_services
+Authorization: Bearer {{token}}
+
+###
+
+### Get Provider Types
+GET {{baseUrl}}/api/provider/e_provider_types
+Authorization: Bearer {{token}}
+
+###
+
+### Get Provider Taxes
+GET {{baseUrl}}/api/provider/taxes
+Authorization: Bearer {{token}}
+
+###
+
+### Get Provider Employees
+GET {{baseUrl}}/api/provider/employees
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 15. EXPERIENCES
+###############################################################################
+
+### Create Experience
+POST {{baseUrl}}/api/provider/experiences
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Senior Plumber",
+  "description": "5 years at Auckland Plumbing Co.",
+  "start_date": "2019-01-01",
+  "end_date": "2024-01-01"
+}
+
+###
+
+### Update Experience
+PUT {{baseUrl}}/api/provider/experiences/60
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Lead Plumber"
+}
+
+###
+
+### Delete Experience
+DELETE {{baseUrl}}/api/provider/experiences/57
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# 16. NOTIFICATIONS
+###############################################################################
+
+### Get All Notifications
+GET {{baseUrl}}/api/notifications
+Authorization: Bearer {{token}}
+
+###
+
+### Get Unread Count
+GET {{baseUrl}}/api/notifications/count
+Authorization: Bearer {{token}}
+
+###
+
+### Mark as Read
+PUT {{baseUrl}}/api/notifications/1
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "read_at": true
+}
+
+###
+
+### Delete Notification
+DELETE {{baseUrl}}/api/notifications/1
+Authorization: Bearer {{token}}
+
+
+###############################################################################
+# NOTES
+###############################################################################
+
+# Token: returned from /api/provider/register/verify-phone-otp or /api/provider/login
+# Dev OTP: 123456 | Logs: storage/logs/laravel.log
+
+# Response structure:
+# { "success": true, "status_code": 200, "message": "...", "data": { } }
+
+# Milestone / Feature Gating:
+# GET /api/settings → data.milestone = { "mode": true, "current": 3, "name": "..." }
+# Disabled endpoint response (HTTP 403):
+# { "success": false, "code": "FEATURE_COMING_SOON", "message": "...",
+#   "current_milestone": 3, "milestone_name": "Booking & Scheduling", "data": null }
+# → Show "Coming Soon" screen when code === "FEATURE_COMING_SOON"
+
+# HTTP Status Codes:
+# 200 OK | 201 Created | 400 Bad Request | 401 Unauthorized
+# 403 Forbidden/Coming Soon | 404 Not Found | 422 Validation Failed
+# 429 Too Many Requests | 500 Server Error

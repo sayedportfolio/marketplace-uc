@@ -1,0 +1,117 @@
+@extends('layouts.app')
+
+@section('content')
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-sm-6">
+                    <h1 class="ch-title">Districts<span class="ch-sep">|</span><small class="ch-sub">Add District</small></h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right ch-breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ url('/dashboard') }}"><i
+                                    class="fas fa-tachometer-alt mr-1"></i>Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('districts.index') }}">Districts</a></li>
+                        <li class="breadcrumb-item active">Add District</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="clearfix"></div>
+        @include('flash::message')
+
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between w-100">
+                    <div class="d-flex align-items-center" style="gap:8px">
+                        <i class="fas fa-map-marked-alt" style="color:var(--primary)"></i>
+                        <span style="font-size:14px;font-weight:600">Add District</span>
+                    </div>
+                    <div class="card-tools ml-auto d-flex align-items-center" style="gap:6px">
+                        <a href="{{ route('districts.index') }}" class="btn btn-default btn-sm">
+                            <i class="fas fa-list mr-1"></i><span class="d-none d-lg-inline-block">Districts List</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <form action="{{ route('districts.store') }}" method="POST">
+                    @csrf
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">State <span class="text-danger">*</span></label>
+                                <select name="state_id" id="state_id"
+                                    class="select2 form-control @error('state_id') is-invalid @enderror">
+                                    <option value="">Select State</option>
+                                    @foreach ($states as $id => $name)
+                                        <option value="{{ $id }}" {{ old('state_id') == $id ? 'selected' : '' }}>
+                                            {{ $name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('state_id')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">District Name <span class="text-danger">*</span></label>
+                                <input type="text" name="name"
+                                    class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}"
+                                    placeholder="Enter district name">
+                                @error('name')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 border-top pt-4 mt-2 px-0">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:12px">
+                            <div class="d-flex align-items-center" style="gap:6px">
+                                <input type="hidden" name="is_active" value="0">
+                                <div class="icheck-{{ setting('theme_color') }}">
+                                    <input type="checkbox" name="is_active" id="is_active" value="1" checked>
+                                    <label for="is_active" class="mb-0"></label>
+                                </div>
+                                <label class="form-label mb-0">Active</label>
+                            </div>
+                            <div class="d-flex" style="gap:8px">
+                                <a href="{{ route('districts.index') }}" class="btn btn-default">
+                                    <i class="fa fa-undo mr-1"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa fa-save mr-1"></i>Save District
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@push('css_lib')
+    <link rel="stylesheet" href="{{ asset('vendor/select2/css/select2.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/select2-bootstrap4-theme/select2-bootstrap4.min.css') }}">
+@endpush
+
+@push('scripts_lib')
+    <script src="{{ asset('vendor/select2/js/select2.full.min.js') }}"></script>
+@endpush
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            $('#state_id').select2({
+                placeholder: 'Select State',
+                allowClear: true
+            });
+        });
+    </script>
+@endpush

@@ -1,0 +1,490 @@
+/*!
+ * HandyKea Color Palette and Integration
+ * Compiled CSS for HandyKea branding system
+ */
+
+/* ========================================
+   HANDYKEA CSS CUSTOM PROPERTIES (CSS Variables)
+   ======================================== */
+
+:root {
+  /* Brand Colors */
+  --handykea-primary: #4A7C59;
+  --handykea-secondary: #748eb6;
+  --handykea-accent: #f29d48;
+  
+  /* Kea Green Variants */
+  --kea-green-100: #f0f7f3;
+  --kea-green-200: #d4e8dc;
+  --kea-green-300: #b8d9c5;
+  --kea-green-400: #9ccaae;
+  --kea-green-500: #80bb97;
+  --kea-green-600: #64ac80;
+  --kea-green-700: #4A7C59;
+  --kea-green-800: #3d6548;
+  --kea-green-900: #304e37;
+  
+  /* Milford Blue Variants */
+  --milford-blue-100: #f2f4f8;
+  --milford-blue-200: #dde3ed;
+  --milford-blue-300: #c8d2e2;
+  --milford-blue-400: #b3c1d7;
+  --milford-blue-500: #9eb0cc;
+  --milford-blue-600: #899fc1;
+  --milford-blue-700: #748eb6;
+  --milford-blue-800: #5f7dab;
+  --milford-blue-900: #4a6ca0;
+  
+  /* Forest Blue Variants */
+  --forest-blue-100: #f1f3f6;
+  --forest-blue-200: #dae0e8;
+  --forest-blue-300: #c3cdda;
+  --forest-blue-400: #acbacc;
+  --forest-blue-500: #95a7be;
+  --forest-blue-600: #7e94b0;
+  --forest-blue-700: #6781a2;
+  --forest-blue-800: #506e94;
+  --forest-blue-900: #395b86;
+  
+  /* Underwing Orange Variants */
+  --underwing-orange-100: #fef7f0;
+  --underwing-orange-200: #fce8d4;
+  --underwing-orange-300: #fad9b8;
+  --underwing-orange-400: #f8ca9c;
+  --underwing-orange-500: #f6bb80;
+  --underwing-orange-600: #f4ac64;
+  --underwing-orange-700: #f29d48;
+  --underwing-orange-800: #f08e2c;
+  --underwing-orange-900: #ee7f10;
+  
+  /* Beak Yellow Variants */
+  --beak-yellow-100: #fefcf0;
+  --beak-yellow-200: #fcf6d4;
+  --beak-yellow-300: #faf0b8;
+  --beak-yellow-400: #f8ea9c;
+  --beak-yellow-500: #f6e480;
+  --beak-yellow-600: #f4de64;
+  --beak-yellow-700: #f2d848;
+  --beak-yellow-800: #f0d22c;
+  --beak-yellow-900: #eecc10;
+  
+  /* Slate Gray Variants */
+  --slate-gray-50: #f8fafc;
+  --slate-gray-100: #f1f5f9;
+  --slate-gray-200: #e2e8f0;
+  --slate-gray-300: #cbd5e1;
+  --slate-gray-400: #94a3b8;
+  --slate-gray-500: #64748b;
+  --slate-gray-600: #475569;
+  --slate-gray-700: #334155;
+  --slate-gray-800: #1e293b;
+  --slate-gray-900: #0f172a;
+  
+  /* Status Colors */
+  --handykea-success: #16a34a;
+  --handykea-danger: #dc2626;
+  --handykea-warning: #ea580c;
+  --handykea-info: #ca8a04;
+  
+  /* Foundation Colors */
+  --handykea-text-primary: #0f172a;
+  --handykea-text-secondary: #475569;
+  --handykea-text-muted: #94a3b8;
+  --handykea-bg-primary: #f8fafc;
+  --handykea-bg-secondary: #f1f5f9;
+  --handykea-border-color: #e2e8f0;
+}
+
+/* ========================================
+   HANDYKEA BRAND COLOR UTILITIES
+   ======================================== */
+
+/* Brand Color Utilities */
+.text-handykea-primary { color: #4A7C59 !important; }
+.text-handykea-secondary { color: #748eb6 !important; }
+.text-handykea-accent { color: #f29d48 !important; }
+
+.bg-handykea-primary { background-color: #4A7C59 !important; }
+.bg-handykea-secondary { background-color: #748eb6 !important; }
+.bg-handykea-accent { background-color: #f29d48 !important; }
+
+.border-handykea-primary { border-color: #4A7C59 !important; }
+.border-handykea-secondary { border-color: #748eb6 !important; }
+.border-handykea-accent { border-color: #f29d48 !important; }
+
+/* Kea Green Utilities */
+.text-kea-green-100 { color: #f0f7f3 !important; }
+.text-kea-green-200 { color: #d4e8dc !important; }
+.text-kea-green-300 { color: #b8d9c5 !important; }
+.text-kea-green-400 { color: #9ccaae !important; }
+.text-kea-green-500 { color: #80bb97 !important; }
+.text-kea-green-600 { color: #64ac80 !important; }
+.text-kea-green-700 { color: #4A7C59 !important; }
+.text-kea-green-800 { color: #3d6548 !important; }
+.text-kea-green-900 { color: #304e37 !important; }
+
+.bg-kea-green-100 { background-color: #f0f7f3 !important; }
+.bg-kea-green-200 { background-color: #d4e8dc !important; }
+.bg-kea-green-300 { background-color: #b8d9c5 !important; }
+.bg-kea-green-400 { background-color: #9ccaae !important; }
+.bg-kea-green-500 { background-color: #80bb97 !important; }
+.bg-kea-green-600 { background-color: #64ac80 !important; }
+.bg-kea-green-700 { background-color: #4A7C59 !important; }
+.bg-kea-green-800 { background-color: #3d6548 !important; }
+.bg-kea-green-900 { background-color: #304e37 !important; }
+
+.border-kea-green-100 { border-color: #f0f7f3 !important; }
+.border-kea-green-200 { border-color: #d4e8dc !important; }
+.border-kea-green-300 { border-color: #b8d9c5 !important; }
+.border-kea-green-400 { border-color: #9ccaae !important; }
+.border-kea-green-500 { border-color: #80bb97 !important; }
+.border-kea-green-600 { border-color: #64ac80 !important; }
+.border-kea-green-700 { border-color: #4A7C59 !important; }
+.border-kea-green-800 { border-color: #3d6548 !important; }
+.border-kea-green-900 { border-color: #304e37 !important; }
+
+/* Milford Blue Utilities */
+.text-milford-blue-100 { color: #f2f4f8 !important; }
+.text-milford-blue-200 { color: #dde3ed !important; }
+.text-milford-blue-300 { color: #c8d2e2 !important; }
+.text-milford-blue-400 { color: #b3c1d7 !important; }
+.text-milford-blue-500 { color: #9eb0cc !important; }
+.text-milford-blue-600 { color: #899fc1 !important; }
+.text-milford-blue-700 { color: #748eb6 !important; }
+.text-milford-blue-800 { color: #5f7dab !important; }
+.text-milford-blue-900 { color: #4a6ca0 !important; }
+
+.bg-milford-blue-100 { background-color: #f2f4f8 !important; }
+.bg-milford-blue-200 { background-color: #dde3ed !important; }
+.bg-milford-blue-300 { background-color: #c8d2e2 !important; }
+.bg-milford-blue-400 { background-color: #b3c1d7 !important; }
+.bg-milford-blue-500 { background-color: #9eb0cc !important; }
+.bg-milford-blue-600 { background-color: #899fc1 !important; }
+.bg-milford-blue-700 { background-color: #748eb6 !important; }
+.bg-milford-blue-800 { background-color: #5f7dab !important; }
+.bg-milford-blue-900 { background-color: #4a6ca0 !important; }
+
+/* Underwing Orange Utilities */
+.text-underwing-orange-100 { color: #fef7f0 !important; }
+.text-underwing-orange-200 { color: #fce8d4 !important; }
+.text-underwing-orange-300 { color: #fad9b8 !important; }
+.text-underwing-orange-400 { color: #f8ca9c !important; }
+.text-underwing-orange-500 { color: #f6bb80 !important; }
+.text-underwing-orange-600 { color: #f4ac64 !important; }
+.text-underwing-orange-700 { color: #f29d48 !important; }
+.text-underwing-orange-800 { color: #f08e2c !important; }
+.text-underwing-orange-900 { color: #ee7f10 !important; }
+
+.bg-underwing-orange-100 { background-color: #fef7f0 !important; }
+.bg-underwing-orange-200 { background-color: #fce8d4 !important; }
+.bg-underwing-orange-300 { background-color: #fad9b8 !important; }
+.bg-underwing-orange-400 { background-color: #f8ca9c !important; }
+.bg-underwing-orange-500 { background-color: #f6bb80 !important; }
+.bg-underwing-orange-600 { background-color: #f4ac64 !important; }
+.bg-underwing-orange-700 { background-color: #f29d48 !important; }
+.bg-underwing-orange-800 { background-color: #f08e2c !important; }
+.bg-underwing-orange-900 { background-color: #ee7f10 !important; }
+
+/* ========================================
+   HANDYKEA COMPONENT OVERRIDES
+   ======================================== */
+
+/* Button Overrides */
+.btn-default {
+  color: #0f172a;
+  background-color: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+.btn-default:hover,
+.btn-default:active,
+.btn-default:focus,
+.btn-default:active:hover {
+  color: #0f172a;
+  background-color: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+.btn-primary {
+  background-color: #4A7C59;
+  border-color: #4A7C59;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: #3d6548;
+  border-color: #3d6548;
+}
+
+.btn-secondary {
+  background-color: #748eb6;
+  border-color: #748eb6;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:active {
+  background-color: #5f7dab;
+  border-color: #5f7dab;
+}
+
+/* Small Box Overrides */
+.small-box.bg-primary {
+  background-color: #4A7C59 !important;
+}
+
+.small-box.bg-secondary {
+  background-color: #748eb6 !important;
+}
+
+.small-box.bg-success {
+  background-color: #16a34a !important;
+}
+
+.small-box.bg-info {
+  background-color: #ca8a04 !important;
+}
+
+.small-box.bg-warning {
+  background-color: #ea580c !important;
+}
+
+.small-box.bg-danger {
+  background-color: #dc2626 !important;
+}
+
+/* Pagination Overrides */
+.pagination > li > a {
+  color: #4A7C59;
+  border-color: #e2e8f0;
+}
+
+.pagination > li > a:hover,
+.pagination > li > a:focus {
+  color: #3d6548;
+  background-color: #f0f7f3;
+  border-color: #4A7C59;
+}
+
+.pagination > .active > a {
+  background-color: #4A7C59;
+  border-color: #4A7C59;
+}
+
+.pagination > .active > a:hover,
+.pagination > .active > a:focus {
+  background-color: #3d6548;
+  border-color: #3d6548;
+}
+
+/* Card Header Overrides */
+.card-header {
+  background-color: #f8fafc;
+  border-bottom-color: #e2e8f0;
+}
+
+/* Form Control Overrides */
+.form-control:focus {
+  border-color: #4A7C59;
+  box-shadow: 0 0 0 0.2rem rgba(74, 124, 89, 0.25);
+}
+
+/* Select2 Overrides */
+.select2-container--default .select2-selection--single:focus,
+.select2-container--default .select2-selection--multiple:focus {
+  border-color: #4A7C59;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: #4A7C59;
+}
+
+/* Navbar Brand Overrides */
+.navbar-brand {
+  color: white !important;
+}
+
+.navbar-brand:hover,
+.navbar-brand:focus {
+  color: #f0f7f3 !important;
+}
+
+/* Sidebar Menu Overrides */
+.nav-sidebar .nav-link.active {
+  background-color: #4A7C59;
+  color: white;
+}
+
+.nav-sidebar .nav-link:hover {
+  background-color: #f0f7f3;
+  color: #4A7C59;
+}
+
+/* Table Overrides */
+.table th {
+  border-top-color: #e2e8f0;
+  border-bottom-color: #e2e8f0;
+}
+
+.table td {
+  border-top-color: #e2e8f0;
+}
+
+/* Alert Overrides */
+.alert-primary {
+  background-color: #f0f7f3;
+  border-color: #d4e8dc;
+  color: #3d6548;
+}
+
+.alert-secondary {
+  background-color: #f2f4f8;
+  border-color: #dde3ed;
+  color: #5f7dab;
+}
+
+.alert-success {
+  background-color: rgba(22, 163, 74, 0.1);
+  border-color: rgba(22, 163, 74, 0.2);
+  color: #16a34a;
+}
+
+.alert-info {
+  background-color: rgba(202, 138, 4, 0.1);
+  border-color: rgba(202, 138, 4, 0.2);
+  color: #ca8a04;
+}
+
+.alert-warning {
+  background-color: rgba(234, 88, 12, 0.1);
+  border-color: rgba(234, 88, 12, 0.2);
+  color: #ea580c;
+}
+
+.alert-danger {
+  background-color: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.2);
+  color: #dc2626;
+}
+
+/* ========================================
+   HANDYKEA THEME INTEGRATION
+   ======================================== */
+
+/* Override AdminLTE primary colors */
+.bg-primary,
+.btn-primary,
+.badge-primary,
+.text-primary {
+  background-color: #4A7C59 !important;
+  border-color: #4A7C59 !important;
+  color: white !important;
+}
+
+/* Override AdminLTE secondary colors */
+.bg-secondary,
+.btn-secondary,
+.badge-secondary {
+  background-color: #748eb6 !important;
+  border-color: #748eb6 !important;
+}
+
+/* Override AdminLTE success colors */
+.bg-success,
+.btn-success,
+.badge-success {
+  background-color: #16a34a !important;
+  border-color: #16a34a !important;
+}
+
+/* Override AdminLTE info colors */
+.bg-info,
+.btn-info,
+.badge-info {
+  background-color: #ca8a04 !important;
+  border-color: #ca8a04 !important;
+}
+
+/* Override AdminLTE warning colors */
+.bg-warning,
+.btn-warning,
+.badge-warning {
+  background-color: #ea580c !important;
+  border-color: #ea580c !important;
+}
+
+/* Override AdminLTE danger colors */
+.bg-danger,
+.btn-danger,
+.badge-danger {
+  background-color: #dc2626 !important;
+  border-color: #dc2626 !important;
+}
+
+/* Main Header/Navbar with HandyKea primary color */
+.main-header.navbar {
+  background-color: #4A7C59 !important;
+}
+
+.main-header.navbar .navbar-nav .nav-link {
+  color: white !important;
+}
+
+.main-header.navbar .navbar-nav .nav-link:hover {
+  color: #f0f7f3 !important;
+}
+
+/* Sidebar with HandyKea colors */
+.main-sidebar {
+  background-color: #1e293b !important;
+}
+
+.main-sidebar .nav-sidebar .nav-link {
+  color: #e2e8f0 !important;
+}
+
+.main-sidebar .nav-sidebar .nav-link:hover {
+  background-color: #334155 !important;
+  color: #f0f7f3 !important;
+}
+
+.main-sidebar .nav-sidebar .nav-link.active {
+  background-color: #4A7C59 !important;
+  color: white !important;
+}
+
+/* Content wrapper with HandyKea background */
+.content-wrapper {
+  background-color: #f8fafc !important;
+}
+
+/* Links with HandyKea primary color */
+a {
+  color: #4A7C59;
+}
+
+a:hover {
+  color: #3d6548;
+}
+
+/* Progress bars with HandyKea colors */
+.progress-bar {
+  background-color: #4A7C59;
+}
+
+.progress-bar-success {
+  background-color: #16a34a;
+}
+
+.progress-bar-info {
+  background-color: #ca8a04;
+}
+
+.progress-bar-warning {
+  background-color: #ea580c;
+}
+
+.progress-bar-danger {
+  background-color: #dc2626;
+}

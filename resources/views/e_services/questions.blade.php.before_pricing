@@ -1,0 +1,438 @@
+@extends('layouts.app')
+
+@section('content')
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <!-- DEBUG MARKER: Fresh Implementation v2.0 - 2026-02-25 -->
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0 text-bold">{{ trans('lang.service_questions') }} <small
+                            class="mx-3">|</small><small>{{ $eService->name }}</small>
+                    </h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb bg-white float-sm-right rounded-pill px-4 py-2 d-none d-md-flex">
+                        <li class="breadcrumb-item"><a href="{{ url('/dashboard') }}"><i class="fas fa-tachometer-alt"></i>
+                                {{ trans('lang.dashboard') }}</a></li>
+                        <li class="breadcrumb-item"><a
+                                href="{!! route('eServices.index') !!}">{{ trans('lang.e_service_plural') }}</a></li>
+                        <li class="breadcrumb-item active">{{ trans('lang.service_questions') }}</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="clearfix"></div>
+        @include('flash::message')
+
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h3 class="card-title">{{ trans('lang.service_questions_management') }}</h3>
+                    <div>
+                        <a href="{{ route('eServices.index') }}" class="btn btn-secondary btn-sm">
+                            <i class="fa fa-arrow-left"></i> {{ trans('lang.back') }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Add Question Form -->
+                <div class="card mb-4">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">{{ trans('lang.add_question') }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ route('eServices.questions.store', $eService->id) }}" method="POST"
+                            id="addQuestionForm">
+                            @csrf
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="question">{{ trans('lang.question') }} <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" name="question" id="question" class="form-control" required
+                                            maxlength="255" placeholder="e.g., What is the size of your property?">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="type">{{ trans('lang.type') }} <span
+                                                class="text-danger">*</span></label>
+                                        <select name="type" id="type" class="form-control" required>
+                                            <option value="text">{{ trans('lang.text') }}</option>
+                                            <option value="number">{{ trans('lang.number') }}</option>
+                                            <option value="date">{{ trans('lang.date') }}</option>
+                                            <option value="select">{{ trans('lang.select') }}</option>
+                                            <option value="multiselect">{{ trans('lang.multiselect') }}</option>
+                                            <option value="radio">{{ trans('lang.radio') }}</option>
+                                            <option value="checkbox">{{ trans('lang.checkbox') }}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>&nbsp;</label>
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" name="required" id="required"
+                                                class="custom-control-input" value="1">
+                                            <label class="custom-control-label"
+                                                for="required">{{ trans('lang.required') }}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Options Section for Select/Multiselect/Radio/Checkbox -->
+                            <div id="optionsSection" style="display: none;">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label>{{ trans('lang.options') }} <span class="text-danger">*</span></label>
+                                            <small class="form-text text-muted mb-2">Add at least 2 options for this
+                                                question type</small>
+                                            <div id="optionsList">
+                                                <!-- Options will be added here dynamically -->
+                                            </div>
+                                            <button type="button" class="btn btn-sm btn-success mt-2" id="addOptionBtn">
+                                                <i class="fa fa-plus"></i> {{ trans('lang.add_option') }}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa fa-plus"></i> {{ trans('lang.add_question') }}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Questions List -->
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">{{ trans('lang.questions_list') }} ({{ $questions->count() }}/20)</h5>
+                    </div>
+                    <div class="card-body">
+                        @if ($questions->isEmpty())
+                            <div class="alert alert-info">
+                                <i class="fa fa-info-circle"></i> {{ trans('lang.no_questions_yet') }}
+                            </div>
+                        @else
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th width="50">#</th>
+                                            <th>{{ trans('lang.question') }}</th>
+                                            <th width="120">{{ trans('lang.type') }}</th>
+                                            <th>{{ trans('lang.options') }}</th>
+                                            <th width="100">{{ trans('lang.required') }}</th>
+                                            <th width="150">{{ trans('lang.actions') }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="questionsSortable">
+                                        @foreach ($questions as $question)
+                                            <tr data-id="{{ $question->id }}">
+                                                <td>
+                                                    <i class="fa fa-grip-vertical handle" style="cursor: move;"></i>
+                                                    {{ $question->order }}
+                                                </td>
+                                                <td>{{ $question->question }}</td>
+                                                <td>
+                                                    <span class="badge badge-info">{{ ucfirst($question->type) }}</span>
+                                                </td>
+                                                <td>
+                                                    @if (in_array($question->type, ['select', 'multiselect', 'radio', 'checkbox']))
+                                                        @if (is_array($question->options) && count($question->options) > 0)
+                                                            <small>{{ implode(', ', array_slice($question->options, 0, 3)) }}
+                                                                @if (count($question->options) > 3)
+                                                                    <span class="text-muted">...
+                                                                        (+{{ count($question->options) - 3 }})
+                                                                    </span>
+                                                                @endif
+                                                            </small>
+                                                        @else
+                                                            <span class="text-muted">-</span>
+                                                        @endif
+                                                    @else
+                                                        <span class="text-muted">-</span>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    @if ($question->required)
+                                                        <span class="badge badge-danger">{{ trans('lang.yes') }}</span>
+                                                    @else
+                                                        <span class="badge badge-secondary">{{ trans('lang.no') }}</span>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-warning editQuestionBtn"
+                                                        data-id="{{ $question->id }}"
+                                                        data-question="{{ $question->question }}"
+                                                        data-type="{{ $question->type }}"
+                                                        data-options="{{ is_array($question->options) ? json_encode($question->options) : '[]' }}"
+                                                        data-required="{{ $question->required ? '1' : '0' }}">
+                                                        <i class="fa fa-edit"></i>
+                                                    </button>
+                                                    <form
+                                                        action="{{ route('eServices.questions.destroy', [$eService->id, $question->id]) }}"
+                                                        method="POST" style="display: inline-block;"
+                                                        onsubmit="return confirm('{{ trans('lang.delete_confirm') }}');">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn btn-sm btn-danger">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Question Modal -->
+    <div class="modal fade" id="editQuestionModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form id="editQuestionForm" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <div class="modal-header">
+                        <h5 class="modal-title">{{ trans('lang.edit_question') }}</h5>
+                        <button type="button" class="close" data-dismiss="modal">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="editQuestion">{{ trans('lang.question') }} <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" name="question" id="editQuestion" class="form-control" required
+                                maxlength="255">
+                        </div>
+                        <div class="form-group">
+                            <label for="editType">{{ trans('lang.type') }} <span class="text-danger">*</span></label>
+                            <select name="type" id="editType" class="form-control" required>
+                                <option value="text">{{ trans('lang.text') }}</option>
+                                <option value="number">{{ trans('lang.number') }}</option>
+                                <option value="date">{{ trans('lang.date') }}</option>
+                                <option value="select">{{ trans('lang.select') }}</option>
+                                <option value="multiselect">{{ trans('lang.multiselect') }}</option>
+                                <option value="radio">{{ trans('lang.radio') }}</option>
+                                <option value="checkbox">{{ trans('lang.checkbox') }}</option>
+                            </select>
+                        </div>
+
+                        <!-- Edit Options Section -->
+                        <div id="editOptionsSection" style="display: none;">
+                            <div class="form-group">
+                                <label>{{ trans('lang.options') }} <span class="text-danger">*</span></label>
+                                <small class="form-text text-muted mb-2">Add at least 2 options for this question
+                                    type</small>
+                                <div id="editOptionsList">
+                                    <!-- Options will be loaded here -->
+                                </div>
+                                <button type="button" class="btn btn-sm btn-success mt-2" id="editAddOptionBtn">
+                                    <i class="fa fa-plus"></i> {{ trans('lang.add_option') }}
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="required" id="editRequired" class="custom-control-input"
+                                    value="1">
+                                <label class="custom-control-label"
+                                    for="editRequired">{{ trans('lang.required') }}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            data-dismiss="modal">{{ trans('lang.cancel') }}</button>
+                        <button type="submit" class="btn btn-primary">{{ trans('lang.save_changes') }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            console.log('=== SERVICE QUESTIONS DEBUG ===');
+            console.log('jQuery loaded:', typeof $ !== 'undefined');
+            console.log('Type select exists:', $('#type').length);
+            console.log('Options section exists:', $('#optionsSection').length);
+
+            let optionCounter = 0;
+
+            // Types that require options
+            const typesWithOptions = ['select', 'multiselect', 'radio', 'checkbox'];
+
+            // Function to create option input HTML
+            function createOptionInput(value = '') {
+                optionCounter++;
+                return `
+                    <div class="input-group mb-2 option-input-group">
+                        <input type="text" name="options[]" class="form-control" 
+                               value="${value}" placeholder="Enter option text" required>
+                        <div class="input-group-append">
+                            <button type="button" class="btn btn-danger btn-sm removeOptionBtn">
+                                <i class="fa fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Show/hide options section based on type
+            function toggleOptionsSection(typeSelect, optionsSection, optionsList) {
+                const selectedType = $(typeSelect).val();
+                console.log('Toggle called for type:', selectedType);
+                console.log('Options section selector:', optionsSection);
+                console.log('Options section element:', $(optionsSection).length);
+
+                if (typesWithOptions.includes(selectedType)) {
+                    console.log('Showing options section');
+                    $(optionsSection).show();
+                    // Add 2 default options if list is empty
+                    if ($(optionsList).children().length === 0) {
+                        $(optionsList).append(createOptionInput());
+                        $(optionsList).append(createOptionInput());
+                        console.log('Added 2 default options');
+                    }
+                } else {
+                    console.log('Hiding options section');
+                    $(optionsSection).hide();
+                    $(optionsList).empty();
+                }
+            }
+
+            // Add Question Form - Type change handler
+            $('#type').on('change', function() {
+                console.log('Type changed to:', $(this).val());
+                toggleOptionsSection('#type', '#optionsSection', '#optionsList');
+            });
+
+            // Add Question Form - Add option button
+            $('#addOptionBtn').on('click', function() {
+                $('#optionsList').append(createOptionInput());
+            });
+
+            // Add Question Form - Remove option button (delegated)
+            $(document).on('click', '.removeOptionBtn', function() {
+                $(this).closest('.option-input-group').remove();
+            });
+
+            // Edit Modal - Type change handler
+            $('#editType').on('change', function() {
+                toggleOptionsSection('#editType', '#editOptionsSection', '#editOptionsList');
+            });
+
+            // Edit Modal - Add option button
+            $('#editAddOptionBtn').on('click', function() {
+                $('#editOptionsList').append(createOptionInput());
+            });
+
+            // Edit Question Button Click
+            $('.editQuestionBtn').on('click', function() {
+                const id = $(this).data('id');
+                const question = $(this).data('question');
+                const type = $(this).data('type');
+                const optionsJson = $(this).data('options');
+                const required = $(this).data('required');
+
+                // Set form values
+                $('#editQuestion').val(question);
+                $('#editType').val(type);
+                $('#editRequired').prop('checked', required == '1');
+
+                // Clear and load options
+                $('#editOptionsList').empty();
+
+                if (typesWithOptions.includes(type)) {
+                    $('#editOptionsSection').show();
+
+                    // Parse options
+                    let options = [];
+                    try {
+                        options = typeof optionsJson === 'string' ? JSON.parse(optionsJson) : optionsJson;
+                    } catch (e) {
+                        console.error('Error parsing options:', e);
+                        options = [];
+                    }
+
+                    // Add option inputs
+                    if (Array.isArray(options) && options.length > 0) {
+                        options.forEach(function(option) {
+                            $('#editOptionsList').append(createOptionInput(option));
+                        });
+                    } else {
+                        // Add 2 default empty options
+                        $('#editOptionsList').append(createOptionInput());
+                        $('#editOptionsList').append(createOptionInput());
+                    }
+                } else {
+                    $('#editOptionsSection').hide();
+                }
+
+                // Set form action
+                const formAction = "{{ route('eServices.questions.update', [$eService->id, ':id']) }}"
+                    .replace(':id', id);
+                $('#editQuestionForm').attr('action', formAction);
+
+                // Show modal
+                $('#editQuestionModal').modal('show');
+            });
+
+            // Sortable questions
+            @if ($questions->isNotEmpty())
+                $("#questionsSortable").sortable({
+                    handle: '.handle',
+                    update: function(event, ui) {
+                        const order = [];
+                        $('#questionsSortable tr').each(function(index) {
+                            order.push({
+                                id: $(this).data('id'),
+                                order: index + 1
+                            });
+                        });
+
+                        $.ajax({
+                            url: "{{ route('eServices.questions.reorder', $eService->id) }}",
+                            method: 'POST',
+                            data: {
+                                _token: '{{ csrf_token() }}',
+                                order: order
+                            },
+                            success: function(response) {
+                                if (response.success) {
+                                    location.reload();
+                                }
+                            },
+                            error: function() {
+                                alert('Failed to reorder questions. Please try again.');
+                            }
+                        });
+                    }
+                });
+            @endif
+        });
+    </script>
+@endpush

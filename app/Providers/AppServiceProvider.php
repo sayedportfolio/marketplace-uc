@@ -1,0 +1,95 @@
+<?php
+/*
+ * File name: AppServiceProvider.php
+ * Last modified: 2021.09.15 at 13:28:01
+ * Author: Nexsy Tech - https://nexsy.tech
+ * Copyright (c) 2021
+ */
+
+namespace App\Providers;
+
+use Exception;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
+use Stripe\Stripe;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     *
+     * @return void
+     */
+    public function register() {}
+
+    /**
+     * Bootstrap any application services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        Schema::defaultStringLength(191);
+        try {
+            // Mail configuration - support both database settings and .env fallback
+            $mailer = setting('mail_driver', env('MAIL_MAILER', 'smtp'));
+            config(['mail.default' => $mailer]);
+
+            if ($mailer === 'smtp') {
+                config(['mail.mailers.smtp.host' => setting('mail_host', env('MAIL_HOST', 'smtp.mailgun.org'))]);
+                config(['mail.mailers.smtp.port' => setting('mail_port', env('MAIL_PORT', 587))]);
+                config(['mail.mailers.smtp.encryption' => setting('mail_encryption', env('MAIL_ENCRYPTION', 'tls'))]);
+                config(['mail.mailers.smtp.username' => setting('mail_username', env('MAIL_USERNAME'))]);
+                config(['mail.mailers.smtp.password' => setting('mail_password', env('MAIL_PASSWORD'))]);
+            }
+
+            config(['mail.from.address' => setting('mail_from_address', env('MAIL_FROM_ADDRESS', 'hello@example.com'))]);
+            config(['mail.from.name' => setting('mail_from_name', env('MAIL_FROM_NAME', 'Example'))]);
+
+            config(['services.mailgun.domain' => setting('mailgun_domain')]);
+            config(['services.mailgun.secret' => setting('mailgun_secret')]);
+
+            config(['services.sparkpost.secret' => setting('sparkpost_secret')]);
+            config(['services.sparkpost.options.endpoint' => setting('sparkpost_options_endpoint')]);
+
+            config(['services.facebook.client_id' => setting('facebook_app_id')]);
+            config(['services.facebook.client_secret' => setting('facebook_app_secret')]);
+            config(['services.facebook.redirect' => url('login/facebook/callback')]);
+            config(['services.twitter.client_id' => setting('twitter_app_id')]);
+            config(['services.twitter.client_secret' => setting('twitter_app_secret')]);
+            config(['services.twitter.redirect' => url('login/twitter/callback')]);
+            config(['services.google.client_id' => setting('google_app_id')]);
+            config(['services.google.client_secret' => setting('google_app_secret')]);
+            config(['services.google.redirect' => url('login/google/callback')]);
+
+            config(['services.stripe.key' => setting('stripe_key')]);
+            config(['services.stripe.secret' => setting('stripe_secret')]);
+            Stripe::setApiKey(setting('stripe_secret'));
+            Stripe::setClientId(setting('stripe_key'));
+            config(['services.razorpay.key' => setting('razorpay_key')]);
+            config(['services.razorpay.secret' => setting('razorpay_secret')]);
+
+            config(['fcm.channels.fcm.key' => setting('fcm_key', '')]);
+            config(['fcm.channels.fcm.project_id' => setting('firebase_project_id', '')]);
+            config(['fcm.channels.fcm.service_account_json_path' => setting('firebase_service_account_json_path', '')]);
+
+            config(['paypal.mode' => setting('paypal_mode', '0') != '0' ? 'live' : 'sandbox']);
+            config(['paypal.currency' => Str::upper(setting('default_currency_code', 'USD'))]);
+
+            config(['paypal.sandbox.username' => setting('paypal_username')]);
+            config(['paypal.sandbox.password' => setting('paypal_password')]);
+            config(['paypal.sandbox.secret' => setting('paypal_secret')]);
+            config(['paypal.sandbox.app_id' => "APP-80W284485P519543T"]);
+
+            config(['paypal.live.username' => setting('paypal_username')]);
+            config(['paypal.live.password' => setting('paypal_password')]);
+            config(['paypal.live.secret' => setting('paypal_secret')]);
+            config(['paypal.live.app_id' => setting('paypal_app_id')]);
+
+            config(['app.timezone' => setting('timezone', 'UTC')]);
+            date_default_timezone_set(setting('timezone', 'UTC'));
+        } catch (Exception $e) {
+        }
+    }
+}

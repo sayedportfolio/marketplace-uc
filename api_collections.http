@@ -1,0 +1,964 @@
+### HandyKea API Collection
+### Use with REST Client extension (VS Code)
+### NOTE: Admin operations are done via web dashboard, not API.
+
+@baseUrl = https://stage.uc-clone-admin.nexsy.tech
+@contentType = application/json
+@customerToken = 00jv1ojqmg0Fv3dD2YL0xcwRDsPfiYQA7KbbXiZdcv2zCAAndxeN43NlpcU8
+@providerToken = 9j8OHfbMRWkvFBA0cE7vKQX3pR7EHdc1GBLObzkMhsF2h5RqiCIJoDJrviN6
+
+
+###############################################################################
+# 1. PUBLIC / UNAUTHENTICATED APIs
+#    (Used by both customers and providers — no login required)
+###############################################################################
+
+# ─── APP SETTINGS & TRANSLATIONS ─────────────────────────────────────────────
+
+### Get App Settings
+# Response includes milestone info: { milestone: { mode, current, name } }
+# App uses this on launch to gate features and handle "Coming Soon" screens.
+GET {{baseUrl}}/api/settings
+
+###
+
+### Get Translations (locale param required)
+GET {{baseUrl}}/api/translations?locale=en
+
+###
+
+### Get Supported Locales
+GET {{baseUrl}}/api/supported_locales
+
+###
+
+### Get Enabled Modules
+GET {{baseUrl}}/api/modules
+
+# ─── GEOGRAPHY ────────────────────────────────────────────────────────────────
+
+### Get All States
+GET {{baseUrl}}/api/geography/states
+
+###
+
+### Get Districts by State
+GET {{baseUrl}}/api/geography/states/1/districts
+
+###
+
+### Get Cities by District
+GET {{baseUrl}}/api/geography/districts/1/cities
+
+###
+
+### Search Cities
+GET {{baseUrl}}/api/geography/cities/search?q=Auckland
+
+###
+
+### Get All Geography Data
+GET {{baseUrl}}/api/geography/all
+
+# ─── CATEGORIES ───────────────────────────────────────────────────────────────
+
+### Get All Categories
+GET {{baseUrl}}/api/categories
+
+###
+
+### Get Category by ID
+GET {{baseUrl}}/api/categories/1
+
+# ─── SERVICES ─────────────────────────────────────────────────────────────────
+
+### Get All Services
+GET {{baseUrl}}/api/e_services
+
+###
+
+### Get Services by Category
+GET {{baseUrl}}/api/e_services?search=category_id:1&searchFields=category_id:=
+
+###
+
+### Get Service by ID
+GET {{baseUrl}}/api/e_services/41
+
+###
+
+### Get Service Questions
+GET {{baseUrl}}/api/service_questions
+
+###
+
+### Get Questions by Service
+GET {{baseUrl}}/api/services/41/questions
+
+###
+
+### Get Service Attributes
+GET {{baseUrl}}/api/services/41/attributes
+
+# ─── PROVIDERS (Public Read) ──────────────────────────────────────────────────
+
+### Get All Providers
+GET {{baseUrl}}/api/e_providers
+
+###
+
+### Get Provider by ID
+GET {{baseUrl}}/api/e_providers/12
+
+###
+
+### Provider Listing — Location-based (lat/lng from customer address book)
+# lat/lng comes from GET /api/addresses — customer selects a saved address.
+# Providers are matched using Haversine distance against their pincode centroids.
+# Results sorted by distance_km ascending.
+POST {{baseUrl}}/api/services/41/providers
+Content-Type: {{contentType}}
+
+{
+  "lat": -36.8485,
+  "lng": 174
+
+# lat/lng comes from customer's address book (GET /api/addresses)
+# Response includes distance_km for each provider, sorted nearest first
+
+# ─── GALLERIES ────────────────────────────────────────────────────────────────
+
+### Get All Galleries
+GET {{baseUrl}}/api/galleries
+
+###
+
+### Get Gallery by ID
+GET {{baseUrl}}/api/galleries/21
+
+# ─── REVIEWS (Public Read) ────────────────────────────────────────────────────
+
+### Get All Reviews
+GET {{baseUrl}}/api/e_service_reviews
+
+###
+
+### Get Review by ID
+GET {{baseUrl}}/api/e_service_reviews/1
+
+# ─── AVAILABILITY HOURS (Public Read) ────────────────────────────────────────
+
+### Get All Availability Hours
+GET {{baseUrl}}/api/availability_hours
+
+###
+
+### Get Provider Calendar
+GET {{baseUrl}}/api/availability_hours/1?date=2026-04-10
+
+# ─── AWARDS & EXPERIENCES (Public Read) ──────────────────────────────────────
+
+### Get All Awards
+GET {{baseUrl}}/api/awards
+
+###
+
+### Get Award by ID
+GET {{baseUrl}}/api/awards/51
+
+###
+
+### Get All Experiences
+GET {{baseUrl}}/api/experiences
+
+###
+
+### Get Experience by ID
+GET {{baseUrl}}/api/experiences/51
+
+# ─── PINCODES ─────────────────────────────────────────────────────────────────
+
+### Get All Pincodes
+GET {{baseUrl}}/api/pincodes
+
+###
+
+### Get Pincode by ID
+GET {{baseUrl}}/api/pincodes/2
+
+# ─── FAQ & CUSTOM PAGES ───────────────────────────────────────────────────────
+
+### Get All FAQ Categories
+GET {{baseUrl}}/api/faq_categories
+
+###
+
+### Get FAQ Category by ID
+GET {{baseUrl}}/api/faq_categories/6
+
+###
+
+### Get All FAQs
+GET {{baseUrl}}/api/faqs
+
+###
+
+### Get FAQ by ID
+GET {{baseUrl}}/api/faqs/1
+
+###
+
+### Get All Custom Pages
+GET {{baseUrl}}/api/custom_pages
+
+###
+
+### Get Custom Page by ID
+GET {{baseUrl}}/api/custom_pages/1
+
+# ─── CURRENCIES, SLIDES, BOOKING STATUSES ────────────────────────────────────
+
+### Get All Currencies
+GET {{baseUrl}}/api/currencies
+
+###
+
+### Get Currency by ID
+GET {{baseUrl}}/api/currencies/1
+
+###
+
+### Get All Slides
+GET {{baseUrl}}/api/slides
+
+###
+
+### Get Booking Statuses
+GET {{baseUrl}}/api/booking_statuses
+
+# ─── SEARCH ───────────────────────────────────────────────────────────────────
+
+### Search Services
+GET {{baseUrl}}/api/search?query=plumbing
+
+###
+
+### Search Services with Category Filter
+GET {{baseUrl}}/api/search?query=plumbing&category_id=1
+
+###
+
+### Search Services with Pincode Filter
+GET {{baseUrl}}/api/search?query=plumbing&pincode=1010
+
+###
+
+### Search Services with All Filters
+GET {{baseUrl}}/api/search?query=plumbing&category_id=1&pincode=1010
+
+# ─── AUTH (Login / Logout / Password Reset) ───────────────────────────────────
+
+### Login (Customer & Provider)
+POST {{baseUrl}}/api/login
+Content-Type: {{contentType}}
+
+{
+  "email": "customer@example.com",
+  "password": "SecurePass123",
+  "device_token": "fcm_token_here"
+}
+
+###
+
+### Send Password Reset Link
+POST {{baseUrl}}/api/send_reset_link_email
+Content-Type: {{contentType}}
+
+{
+  "email": "customer@example.com"
+}
+
+###
+
+### Logout
+GET {{baseUrl}}/api/logout?api_token={{customerToken}}
+
+
+###############################################################################
+# 2. CUSTOMER REGISTRATION (4-Step Flow)
+###############################################################################
+
+### Step 1: Start Registration
+POST {{baseUrl}}/api/auth/register/start
+Content-Type: {{contentType}}
+
+{
+  "first_name": "Jane",
+  "last_name": "Doe",
+  "email": "customer2@example.com",
+  "password": "SecurePass123",
+  "confirm_password": "SecurePass123",
+  "date_of_birth": "1995-08-20",
+  "gender": "female",
+  "postal_code": "20001"
+}
+
+###
+
+### Step 2: Verify Email OTP
+POST {{baseUrl}}/api/auth/register/verify-email-otp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "757d127f-0211-4b19-8ee5-909efa5ff604",
+  "otp": "123456"
+}
+
+###
+
+### Step 3: Submit Phone Number
+POST {{baseUrl}}/api/auth/register/submit-phone
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "757d127f-0211-4b19-8ee5-909efa5ff604",
+  "country_code": "+1",
+  "phone_number": "202734123884"
+}
+
+###
+
+### Step 4: Verify Phone OTP & Create Account
+POST {{baseUrl}}/api/auth/register/verify-phone-otp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "757d127f-0211-4b19-8ee5-909efa5ff604",
+  "otp": "123456"
+}
+
+# Response: { "user": { ... }, "access_token": "...", "registration_complete": true }
+
+###
+
+### Resend OTP (Email or Phone)
+POST {{baseUrl}}/api/auth/register/resend-otp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "757d127f-0211-4b19-8ee5-909efa5ff604",
+  "otp_type": "email"
+}
+
+
+###############################################################################
+# 3. CUSTOMER AUTHENTICATED APIs
+###############################################################################
+
+# ─── USER PROFILE ─────────────────────────────────────────────────────────────
+
+### Get Authenticated User
+GET {{baseUrl}}/api/user
+Authorization: Bearer {{customerToken}}
+
+###
+
+### Update User Profile
+PUT {{baseUrl}}/api/user
+Authorization: Bearer {{customerToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "Jane Doe",
+  "phone_number": "2027323884"
+}
+
+###
+
+### Change Password
+PUT {{baseUrl}}/api/user/password
+Authorization: Bearer {{customerToken}}
+Content-Type: {{contentType}}
+
+{
+  "current_password": "SecurePass123",
+  "password": "NewPass123",
+  "password_confirmation": "NewPass123"
+}
+
+###
+
+### Update User by ID
+POST {{baseUrl}}/api/users/53
+Authorization: Bearer {{customerToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "Jane Doe Updated",
+  "device_token": "new_fcm_token"
+}
+
+###
+
+### Delete Account
+DELETE {{baseUrl}}/api/users
+Authorization: Bearer {{customerToken}}
+
+# ─── ADDRESSES ────────────────────────────────────────────────────────────────
+
+### Get All Addresses
+GET {{baseUrl}}/api/addresses
+Authorization: Bearer {{customerToken}}
+
+###
+
+### Get Address by ID
+GET {{baseUrl}}/api/addresses/1
+Authorization: Bearer {{customerToken}}
+
+###
+
+### Create Address
+POST {{baseUrl}}/api/addresses
+Authorization: Bearer {{customerToken}}
+Content-Type: {{contentType}}
+
+{
+  "address": "123 Main St",
+  "latitude": -36.8485,
+  "longitude": 174.7633,
+  "description": "Home"
+}
+
+###
+
+### Update Address
+PUT {{baseUrl}}/api/addresses/28
+Authorization: Bearer {{customerToken}}
+Content-Type: {{contentType}}
+
+{
+  "address": "456 New St",
+  "latitude": -36.8485,
+  "longitude": 174.7633,
+  "description": "Work"
+}
+
+###
+
+### Delete Address
+DELETE {{baseUrl}}/api/addresses/28
+Authorization: Bearer {{customerToken}}
+
+
+# ─── NOTIFICATIONS ────────────────────────────────────────────────────────────
+
+### Get All Notifications
+GET {{baseUrl}}/api/notifications
+Authorization: Bearer {{customerToken}}
+
+###
+
+### Get Unread Count
+GET {{baseUrl}}/api/notifications/count
+Authorization: Bearer {{customerToken}}
+
+###
+
+### Get Notification by ID
+GET {{baseUrl}}/api/notifications/1
+Authorization: Bearer {{customerToken}}
+
+###
+
+### Mark as Read
+PUT {{baseUrl}}/api/notifications/1
+Authorization: Bearer {{customerToken}}
+Content-Type: {{contentType}}
+
+{
+  "read_at": true
+}
+
+###
+
+### Delete Notification
+DELETE {{baseUrl}}/api/notifications/1
+Authorization: Bearer {{customerToken}}
+
+# ─── UPLOADS ──────────────────────────────────────────────────────────────────
+
+### Upload File
+POST {{baseUrl}}/api/uploads/store
+Authorization: Bearer {{customerToken}}
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="file"; filename="photo.jpg"
+Content-Type: image/jpeg
+
+< ./photo.jpg
+------FormBoundary--
+
+###
+
+### Clear Upload Cache
+POST {{baseUrl}}/api/uploads/clear
+Authorization: Bearer {{customerToken}}
+Content-Type: {{contentType}}
+
+{
+  "uuid": "REPLACE_WITH_UUID"
+}
+
+
+###############################################################################
+# 4. PROVIDER REGISTRATION (4-Step Flow)
+###############################################################################
+
+### Step 1: Create Account Request
+POST {{baseUrl}}/api/provider/register/createAccountRequest
+Content-Type: {{contentType}}
+
+{
+  "first_name": "John",
+  "last_name": "Smith",
+  "email": "vendotr12345@example.com",
+  "password": "SecurePass123",
+  "confirm_password": "SecurePass123",
+  "date_of_birth": "1990-05-15",
+  "gender": "male",
+  "provider_type": "individual"
+}
+
+###
+
+### Step 2: Verify Email OTP
+POST {{baseUrl}}/api/provider/register/verifyEmailOtp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "f42cb44c-0dac-49c9-a5ce-38ff5d9c59f2",
+  "otp": "123456"
+}
+
+###
+
+### Step 3: Submit Phone Number
+POST {{baseUrl}}/api/provider/register/submit-phone
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "f42cb44c-0dac-49c9-a5ce-38ff5d9c59f2",
+  "country_code": "+64",
+  "phone_number": "211234567"
+}
+
+###
+
+### Step 4: Verify Phone OTP & Create Account
+POST {{baseUrl}}/api/provider/register/verify-phone-otp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "f42cb44c-0dac-49c9-a5ce-38ff5d9c59f2",
+  "otp": "123456"
+}
+
+###
+
+### Resend OTP (Vendor)
+POST {{baseUrl}}/api/provider/register/resend-otp
+Content-Type: {{contentType}}
+
+{
+  "registration_id": "f42cb44c-0dac-49c9-a5ce-38ff5d9c59f2",
+  "otp_type": "email"
+}
+
+
+###############################################################################
+# 5. VENDOR ONBOARDING (Provider Auth Required)
+#
+# Figma Flow:
+#   Registration → Work Location → Skills → Profile Photo
+#   → Identity Verification → Dashboard Checklist
+#   (profile photo · direct deposit · work area · availability)
+#   → Submit for Review → "Coming Soon" (pending approval)
+###############################################################################
+
+# ─── ONBOARDING PROGRESS (check before resuming) ─────────────────────────────
+
+### Get Onboarding Progress
+# Call this on app open to know which steps are done and resume from where left off
+GET {{baseUrl}}/api/provider/onboarding/progress
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Get Onboarding Status
+GET {{baseUrl}}/api/provider/onboarding/status
+Authorization: Bearer {{providerToken}}
+
+# ─── SCREEN 1: Work Location (Make Your Price) ────────────────────────────────
+# Vendor selects their city → backend returns average earning for that area
+
+### Get Available Work Locations (cities)
+GET {{baseUrl}}/api/provider/getAvailableWorkLocation
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Submit Work Location
+# Response includes: { averageEarningAmount: "$46 per task" }
+POST {{baseUrl}}/api/provider/submitWorkLocation
+Authorization: Bearer {{providerToken}}
+Content-Type: {{contentType}}
+
+{
+  "workLocationId": 1
+}
+
+###
+
+
+# ─── SCREEN 2: Skills Selection ───────────────────────────────────────────────
+# Vendor browses skill categories, views details, then selects with hourly rate
+
+### Get Available Skills (grouped by category)
+GET {{baseUrl}}/api/provider/getAvailableSkills
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Get Skill Details
+GET {{baseUrl}}/api/provider/getSkillDetails/41
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Save Selected Skills
+POST {{baseUrl}}/api/provider/saveSelectedSkills
+Authorization: Bearer {{providerToken}}
+Content-Type: {{contentType}}
+
+{
+  "selected_skills": [
+    { "skill_id": 41, "hourly_rate": 80 },
+    { "skill_id": 42, "hourly_rate": 60 }
+  ]
+}
+
+# ─── DASHBOARD CHECKLIST — Step 1: Upload Profile Photo ──────────────────────
+
+### Upload Profile Photo
+POST {{baseUrl}}/api/provider/profile-photo
+Authorization: Bearer {{providerToken}}
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="photo"; filename="profile.jpg"
+Content-Type: image/jpeg
+
+< ./profile.jpg
+------FormBoundary--
+
+###
+
+### Get Profile Photo
+GET {{baseUrl}}/api/provider/profile-photo
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Delete Profile Photo
+DELETE {{baseUrl}}/api/provider/profile-photo
+Authorization: Bearer {{providerToken}}
+
+# ─── DASHBOARD CHECKLIST — Step 2: Set Up Direct Deposit (Tax & Banking) ─────
+
+### Update Tax & Banking Info — Individual
+PUT {{baseUrl}}/api/provider/tax-banking
+Authorization: Bearer {{providerToken}}
+Content-Type: {{contentType}}
+
+{
+  "business_type": "individual",
+  "ird_number": "123-456-789",
+  "bank_account": "12-3456-7890123-00",
+  "billing_address": {
+    "address": "123 Main St",
+    "city": "Auckland",
+    "postal_code": "1010",
+    "country": "New Zealand"
+  }
+}
+
+###
+
+### Update Tax & Banking Info — Business
+PUT {{baseUrl}}/api/provider/tax-banking
+Authorization: Bearer {{providerToken}}
+Content-Type: {{contentType}}
+
+{
+  "business_type": "business",
+  "trading_name": "Smith Services Ltd",
+  "gst_number": "123-456-789",
+  "business_bank_account": "12-3456-7890123-00",
+  "business_billing_address": {
+    "address": "123 Main St",
+    "city": "Auckland",
+    "postal_code": "1010",
+    "country": "New Zealand"
+  }
+}
+
+# ─── DASHBOARD CHECKLIST — Step 3: Set Work Area (Pincodes) ──────────────────
+
+### Get Pincodes for Selected City (for Work Area step in dashboard checklist)
+# Call this after submitWorkLocation to show pincodes the provider can select
+GET {{baseUrl}}/api/provider/cities/1/pincodes
+Authorization: Bearer {{providerToken}}
+
+### Update Service Pincodes
+PUT {{baseUrl}}/api/provider/service-pincodes
+Authorization: Bearer {{providerToken}}
+Content-Type: {{contentType}}
+
+{
+  "pincode_ids": [2]
+}
+
+###
+
+### Get Service Pincodes
+GET {{baseUrl}}/api/provider/service-pincodes
+Authorization: Bearer {{providerToken}}
+
+# ─── DASHBOARD CHECKLIST — Step 4: Set Availability ──────────────────────────
+# Creating first availability hour marks onboarding step 7 as complete
+
+### Create Availability Hour
+POST {{baseUrl}}/api/provider/availability_hours
+Authorization: Bearer {{providerToken}}
+Content-Type: {{contentType}}
+
+{
+  "day": "Monday",
+  "start_at": "09:00",
+  "end_at": "17:00",
+  "is_day_off": false
+}
+
+###
+
+### Update Availability Hour
+PUT {{baseUrl}}/api/provider/availability_hours/67
+Authorization: Bearer {{providerToken}}
+Content-Type: {{contentType}}
+
+{
+  "start_at": "08:00",
+  "end_at": "18:00"
+}
+
+###
+
+### Delete Availability Hour
+DELETE {{baseUrl}}/api/provider/availability_hours/65
+Authorization: Bearer {{providerToken}}
+
+# ─── IDENTITY VERIFICATION (Persona) — "One Last Thing" screen ───────────────
+
+### Start Identity Verification
+POST {{baseUrl}}/api/provider/verification/start
+Authorization: Bearer {{providerToken}}
+Content-Type: {{contentType}}
+
+###
+
+### Check Verification Status
+POST {{baseUrl}}/api/provider/verification/status
+Authorization: Bearer {{providerToken}}
+Content-Type: {{contentType}}
+
+# ─── DOCUMENT UPLOAD (supporting docs) ───────────────────────────────────────
+
+### Upload Document
+POST {{baseUrl}}/api/provider/documents
+Authorization: Bearer {{providerToken}}
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="document_type"
+
+government_id_front
+------FormBoundary
+Content-Disposition: form-data; name="file"; filename="id_front.jpg"
+Content-Type: image/jpeg
+
+< ./id_front.jpg
+------FormBoundary--
+
+###
+
+### Get Provider Documents
+GET {{baseUrl}}/api/provider/documents
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Delete Document
+DELETE {{baseUrl}}/api/provider/documents/1
+Authorization: Bearer {{providerToken}}
+
+# ─── SUBMIT FOR REVIEW → "Coming Soon" screen ────────────────────────────────
+# Requirements before submitting:
+#   1. All 5 dashboard checklist steps complete
+#   2. Persona identity verification approved
+# After submit → verification_status = pending → admin review
+
+### Submit Onboarding
+POST {{baseUrl}}/api/provider/onboarding/submit
+Authorization: Bearer {{providerToken}}
+Content-Type: {{contentType}}
+
+{
+  "terms_accepted": true,
+###
+
+### Get Verification Status (poll while pending)
+GET {{baseUrl}}/api/provider/verification-status
+Authorization: Bearer {{providerToken}}
+
+# ─── RESUBMISSION (after rejection) ──────────────────────────────────────────
+
+### Get Resubmission Status
+GET {{baseUrl}}/api/provider/resubmission-status
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Resubmit Application
+# Requires: Persona identity verification approved + admin allowed resubmission
+POST {{baseUrl}}/api/provider/resubmit-application
+Authorization: Bearer {{providerToken}}
+
+# ─── RE-VERIFICATION (after admin request) ────────────────────────────────────
+
+### Submit Re-verification
+# Requires: Persona identity verification approved
+POST {{baseUrl}}/api/provider/submit-reverification
+Authorization: Bearer {{providerToken}}
+### Get Verification Status (poll while pending)
+GET {{baseUrl}}/api/provider/verification-status
+Authorization: Bearer {{providerToken}}
+
+
+### Provider Dashboard
+GET {{baseUrl}}/api/provider/dashboard
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Get Provider User
+GET {{baseUrl}}/api/provider/user
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Get Provider's Services
+GET {{baseUrl}}/api/provider/e_services
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Get Provider Types
+GET {{baseUrl}}/api/provider/e_provider_types
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Get Provider Taxes
+GET {{baseUrl}}/api/provider/taxes
+Authorization: Bearer {{providerToken}}
+
+###
+
+### Get Provider Employees
+GET {{baseUrl}}/api/provider/employees
+Authorization: Bearer {{providerToken}}
+
+
+### Create Experience
+POST {{baseUrl}}/api/provider/experiences
+Authorization: Bearer {{providerToken}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Senior Plumber",
+###############################################################################
+# NOTES
+###############################################################################
+
+# Tokens:
+# - customerToken: returned from /api/auth/register/verify-phone-otp or /api/login
+# - providerToken: returned from /api/provider/register/verify-phone-otp or /api/login
+
+# Dev Mode:
+# - Default OTP: 123456
+# - OTP logs: storage/logs/laravel.log
+
+# Response Structure:
+# {
+#   "success": true/false,
+#   "status_code": 200,
+#   "message": "...",
+#   "data": { ... }
+# }
+
+# Milestone / Feature Gating:
+# GET /api/settings returns:
+#   "milestone": { "mode": true, "current": 3, "name": "Booking & Scheduling" }
+#
+# If an endpoint is not available in the current milestone, the response is:
+#   HTTP 403
+#   { "success": false, "code": "FEATURE_COMING_SOON", "message": "...",
+#     "current_milestone": 3, "milestone_name": "Booking & Scheduling", "data": null }
+#
+# App should show "Coming Soon" screen when code === "FEATURE_COMING_SOON"
+
+# HTTP Status Codes:
+# 200 - OK
+# 201 - Created
+# 400 - Bad Request
+# 401 - Unauthorized
+# 403 - Forbidden / Feature Coming Soon
+# 404 - Not Found
+# 422 - Validation Failed
+# 429 - Too Many Requests
+# 500 - Server Erroreturned from /api/provider/register/verify-phone-otp or /api/login
+
+# Dev Mode:
+# - Default OTP: 123456
+# - OTP logs: storage/logs/laravel.log
+
+# Response Structure:
+# {
+#   "success": true/false,
+#   "status_code": 200,
+#   "message": "...",
+#   "data": { ... }
+# }
+
+# HTTP Status Codes:
+# 200 - OK
+# 201 - Created
+# 400 - Bad Request
+# 401 - Unauthorized
+# 403 - Forbidden
+# 404 - Not Found
+# 422 - Validation Failed
+# 429 - Too Many Requests
+# 500 - Server Error

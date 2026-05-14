@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- HandyKea Icon Only - For favicons and small displays -->
+  <defs>
+    <linearGradient id="keaIconGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4A7C59;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5A8C69;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Circle -->
+  <circle cx="32" cy="32" r="30" fill="white" stroke="#4A7C59" stroke-width="2"/>
+  
+  <!-- Kea Bird Icon -->
+  <g transform="translate(16, 16)">
+    <!-- Bird Body -->
+    <ellipse cx="16" cy="20" rx="12" ry="10" fill="url(#keaIconGradient)"/>
+    
+    <!-- Bird Head -->
+    <circle cx="26" cy="14" r="6" fill="#4A7C59"/>
+    
+    <!-- Beak -->
+    <path d="M32 14 L38 12 L32 16 Z" fill="#F59E0B"/>
+    
+    <!-- Eye -->
+    <circle cx="28" cy="12" r="1.5" fill="white"/>
+    <circle cx="28.5" cy="11.5" r="0.8" fill="black"/>
+    
+    <!-- Wing Detail -->
+    <path d="M12 16 Q20 12 24 20 Q16 24 12 20 Z" fill="#5A8C69" opacity="0.7"/>
+    
+    <!-- Tail Feathers -->
+    <path d="M4 20 Q0 16 6 12 Q10 18 4 20 Z" fill="#4A7C59"/>
+  </g>
+</svg>

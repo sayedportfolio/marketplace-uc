@@ -1,0 +1,289 @@
+//
+// HandyKea Integration with Bootstrap and AdminLTE
+// This file integrates HandyKea colors with existing framework variables
+//
+
+// Import HandyKea color palette
+@import "handykea-colors";
+
+// ========================================
+// BOOTSTRAP VARIABLE OVERRIDES
+// ========================================
+
+// Primary Bootstrap colors using HandyKea palette
+$primary: $handykea-primary !default;
+$secondary: $handykea-secondary !default;
+$success: $handykea-success !default;
+$info: $handykea-info !default;
+$warning: $handykea-warning !default;
+$danger: $handykea-danger !default;
+
+// Bootstrap theme colors map
+$theme-colors: (
+  "primary": $handykea-primary,
+  "secondary": $handykea-secondary,
+  "success": $handykea-success,
+  "info": $handykea-info,
+  "warning": $handykea-warning,
+  "danger": $handykea-danger,
+  "light": $slate-gray-100,
+  "dark": $slate-gray-800
+) !default;
+
+// Bootstrap text colors
+$body-color: $handykea-text-primary !default;
+$text-muted: $handykea-text-muted !default;
+
+// Bootstrap background colors
+$body-bg: $handykea-bg-primary !default;
+
+// Bootstrap border colors
+$border-color: $handykea-border-color !default;
+
+// Bootstrap link colors
+$link-color: $handykea-primary !default;
+$link-hover-color: $kea-green-800 !default;
+
+// ========================================
+// ADMINLTE VARIABLE OVERRIDES
+// ========================================
+
+// AdminLTE sidebar colors
+$sidebar-dark-bg: $slate-gray-800 !default;
+$sidebar-dark-hover-bg: $slate-gray-700 !default;
+$sidebar-dark-color: $slate-gray-200 !default;
+
+// AdminLTE navbar colors
+$navbar-dark-bg: $handykea-primary !default;
+$navbar-dark-color: white !default;
+$navbar-dark-hover-color: $kea-green-100 !default;
+
+// AdminLTE card colors
+$card-bg: white !default;
+$card-border-color: $handykea-border-color !default;
+
+// AdminLTE button colors
+$btn-primary-bg: $handykea-primary !default;
+$btn-primary-border: $handykea-primary !default;
+$btn-secondary-bg: $handykea-secondary !default;
+$btn-secondary-border: $handykea-secondary !default;
+
+// ========================================
+// HANDYKEA SPECIFIC UTILITIES
+// ========================================
+
+// HandyKea brand color utilities
+.text-handykea-primary { color: $handykea-primary !important; }
+.text-handykea-secondary { color: $handykea-secondary !important; }
+.text-handykea-accent { color: $handykea-accent !important; }
+
+.bg-handykea-primary { background-color: $handykea-primary !important; }
+.bg-handykea-secondary { background-color: $handykea-secondary !important; }
+.bg-handykea-accent { background-color: $handykea-accent !important; }
+
+.border-handykea-primary { border-color: $handykea-primary !important; }
+.border-handykea-secondary { border-color: $handykea-secondary !important; }
+.border-handykea-accent { border-color: $handykea-accent !important; }
+
+// HandyKea Kea Green utilities
+@each $key, $value in $handykea-kea-greens {
+  .text-kea-green-#{$key} { color: $value !important; }
+  .bg-kea-green-#{$key} { background-color: $value !important; }
+  .border-kea-green-#{$key} { border-color: $value !important; }
+}
+
+// HandyKea Milford Blue utilities
+@each $key, $value in $handykea-milford-blues {
+  .text-milford-blue-#{$key} { color: $value !important; }
+  .bg-milford-blue-#{$key} { background-color: $value !important; }
+  .border-milford-blue-#{$key} { border-color: $value !important; }
+}
+
+// HandyKea Forest Blue utilities
+@each $key, $value in $handykea-forest-blues {
+  .text-forest-blue-#{$key} { color: $value !important; }
+  .bg-forest-blue-#{$key} { background-color: $value !important; }
+  .border-forest-blue-#{$key} { border-color: $value !important; }
+}
+
+// HandyKea Underwing Orange utilities
+@each $key, $value in $handykea-underwing-oranges {
+  .text-underwing-orange-#{$key} { color: $value !important; }
+  .bg-underwing-orange-#{$key} { background-color: $value !important; }
+  .border-underwing-orange-#{$key} { border-color: $value !important; }
+}
+
+// HandyKea Beak Yellow utilities
+@each $key, $value in $handykea-beak-yellows {
+  .text-beak-yellow-#{$key} { color: $value !important; }
+  .bg-beak-yellow-#{$key} { background-color: $value !important; }
+  .border-beak-yellow-#{$key} { border-color: $value !important; }
+}
+
+// HandyKea Slate Gray utilities
+@each $key, $value in $handykea-slate-grays {
+  .text-slate-gray-#{$key} { color: $value !important; }
+  .bg-slate-gray-#{$key} { background-color: $value !important; }
+  .border-slate-gray-#{$key} { border-color: $value !important; }
+}
+
+// ========================================
+// HANDYKEA COMPONENT OVERRIDES
+// ========================================
+
+// Update existing button styles
+.btn-default {
+  color: $handykea-text-primary;
+  background-color: $slate-gray-100;
+  border-color: $handykea-border-color;
+
+  &:hover, &:active, &:focus, &:active:hover {
+    color: $handykea-text-primary;
+    background-color: $slate-gray-200;
+    border-color: $slate-gray-300;
+  }
+}
+
+// Update small-box colors
+.small-box {
+  &.bg-primary {
+    background-color: $handykea-primary !important;
+  }
+  
+  &.bg-secondary {
+    background-color: $handykea-secondary !important;
+  }
+  
+  &.bg-success {
+    background-color: $handykea-success !important;
+  }
+  
+  &.bg-info {
+    background-color: $handykea-info !important;
+  }
+  
+  &.bg-warning {
+    background-color: $handykea-warning !important;
+  }
+  
+  &.bg-danger {
+    background-color: $handykea-danger !important;
+  }
+}
+
+// Update pagination colors
+.pagination > li > a {
+  color: $handykea-primary;
+  border-color: $handykea-border-color;
+  
+  &:hover, &:focus {
+    color: $kea-green-800;
+    background-color: $kea-green-100;
+    border-color: $handykea-primary;
+  }
+}
+
+.pagination > .active > a {
+  background-color: $handykea-primary;
+  border-color: $handykea-primary;
+  
+  &:hover, &:focus {
+    background-color: $kea-green-800;
+    border-color: $kea-green-800;
+  }
+}
+
+// Update card header colors
+.card-header {
+  background-color: $slate-gray-50;
+  border-bottom-color: $handykea-border-color;
+}
+
+// Update form control focus colors
+.form-control:focus {
+  border-color: $handykea-primary;
+  box-shadow: 0 0 0 0.2rem rgba(74, 124, 89, 0.25); // Kea Green with opacity
+}
+
+// Update select2 colors
+.select2-container--default {
+  .select2-selection--single:focus,
+  .select2-selection--multiple:focus {
+    border-color: $handykea-primary;
+  }
+  
+  .select2-results__option--highlighted[aria-selected] {
+    background-color: $handykea-primary;
+  }
+}
+
+// Update navbar brand colors
+.navbar-brand {
+  color: white !important;
+  
+  &:hover, &:focus {
+    color: $kea-green-100 !important;
+  }
+}
+
+// Update sidebar menu colors
+.nav-sidebar .nav-link {
+  &.active {
+    background-color: $handykea-primary;
+    color: white;
+  }
+  
+  &:hover {
+    background-color: $kea-green-100;
+    color: $handykea-primary;
+  }
+}
+
+// Update table colors
+.table {
+  th {
+    border-top-color: $handykea-border-color;
+    border-bottom-color: $handykea-border-color;
+  }
+  
+  td {
+    border-top-color: $handykea-border-color;
+  }
+}
+
+// Update alert colors
+.alert-primary {
+  background-color: $kea-green-100;
+  border-color: $kea-green-200;
+  color: $kea-green-800;
+}
+
+.alert-secondary {
+  background-color: $milford-blue-100;
+  border-color: $milford-blue-200;
+  color: $milford-blue-800;
+}
+
+.alert-success {
+  background-color: rgba(22, 163, 74, 0.1);
+  border-color: rgba(22, 163, 74, 0.2);
+  color: $handykea-success;
+}
+
+.alert-info {
+  background-color: rgba(202, 138, 4, 0.1);
+  border-color: rgba(202, 138, 4, 0.2);
+  color: $handykea-info;
+}
+
+.alert-warning {
+  background-color: rgba(234, 88, 12, 0.1);
+  border-color: rgba(234, 88, 12, 0.2);
+  color: $handykea-warning;
+}
+
+.alert-danger {
+  background-color: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.2);
+  color: $handykea-danger;
+}

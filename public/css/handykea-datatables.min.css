@@ -1,0 +1,414 @@
+/* HandyKea DataTables CSS */
+
+/* Wrapper — overflow visible so dt-top-bar (search) doesn't scroll with table */
+div.dataTables_wrapper {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  overflow: visible !important;
+}
+
+/* Top bar — always full width, search pinned right */
+.dt-top-bar {
+  padding-bottom: 10px;
+  width: 100%;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  margin-bottom: 2px;
+}
+
+/* Length stays left, can shrink if needed */
+.dt-top-bar>div.dataTables_length {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* Filter stays right, never shrinks, never wraps — sticky so it doesn't scroll with table */
+.dt-top-bar>div.dataTables_filter {
+  flex: 0 0 auto;
+  margin-left: auto !important;
+  position: sticky;
+  right: 0;
+  background: #fff;
+  z-index: 5;
+}
+
+/* ── Length (left) — can shrink on small screens ── */
+div.dataTables_wrapper div.dataTables_length {
+  flex-shrink: 1;
+  flex-grow: 0;
+  min-width: 0;
+}
+
+div.dataTables_wrapper div.dataTables_length label {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 500;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+div.dataTables_wrapper div.dataTables_length select {
+  font-size: 13px;
+  color: #374151;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 5px 28px 5px 10px;
+  background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e") no-repeat right 6px center / 16px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  height: 34px;
+}
+
+div.dataTables_wrapper div.dataTables_length select:focus {
+  border-color: #4A7C59;
+  box-shadow: 0 0 0 2px rgba(74, 124, 89, 0.15);
+}
+
+/* ── Filter (right) ── */
+div.dataTables_wrapper div.dataTables_filter {
+  margin: 0 !important;
+  margin-left: auto !important;
+  text-align: right;
+  flex-shrink: 0;
+  flex-grow: 0;
+}
+
+/* Hide the "Search:" label text but keep the input visible */
+div.dataTables_wrapper div.dataTables_filter label {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+div.dataTables_wrapper div.dataTables_filter label input[type="search"],
+div.dataTables_wrapper div.dataTables_filter label input[type="text"] {
+  font-size: 13px !important;
+  color: #374151 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  padding: 5px 12px 5px 34px !important;
+  width: 220px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat 10px center !important;
+  outline: none !important;
+  display: inline-block !important;
+  box-shadow: none !important;
+}
+
+div.dataTables_wrapper div.dataTables_filter label input:focus {
+  border-color: #4A7C59 !important;
+  box-shadow: 0 0 0 2px rgba(74, 124, 89, 0.15) !important;
+}
+
+/* renderButtons replaces label with input-group */
+div.dataTables_wrapper div.dataTables_filter .input-group,
+div.dataTables_wrapper div.dataTables_filter .dt-search-group {
+  width: 220px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+div.dataTables_wrapper div.dataTables_filter .input-group .form-control {
+  font-size: 13px;
+  border: 1px solid #e2e8f0;
+  border-right: none;
+  border-radius: 8px 0 0 8px !important;
+  padding: 5px 12px;
+  color: #374151;
+  height: 34px;
+}
+
+div.dataTables_wrapper div.dataTables_filter .input-group .form-control:focus {
+  border-color: #4A7C59;
+  box-shadow: none;
+  outline: none;
+  z-index: 1;
+}
+
+div.dataTables_wrapper div.dataTables_filter .input-group-text {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-left: none;
+  border-radius: 0 8px 8px 0 !important;
+  color: #9ca3af;
+  font-size: 12px;
+  height: 34px;
+}
+
+/* ── Table ── */
+table.dataTable {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+}
+
+.table thead th {
+  background: #f3f4f6;
+  color: #6b7280;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 14px 16px;
+  border-bottom: 2px solid #e5e7eb;
+  white-space: nowrap;
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table tbody td {
+  padding: 12px 16px;
+  border-top: 1px solid #f1f5f9;
+  color: #374151;
+  font-size: 13px;
+  vertical-align: middle;
+  background: #fff;
+}
+
+/* Empty table — spans full width */
+table.dataTable tbody tr td.dataTables_empty {
+  text-align: center !important;
+  padding: 48px 16px !important;
+  color: #9ca3af !important;
+  font-size: 13px !important;
+  background: #fafafa !important;
+}
+
+table.dataTable.no-footer {
+  border-bottom: none;
+}
+
+.table tbody tr:hover td {
+  background: #f8fafc !important;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+.table tbody tr:nth-child(even):hover td {
+  background: #f8fafc !important;
+}
+
+/* ── Sticky action column (last column) ── */
+table.dataTable thead th:last-child,
+table.dataTable tbody td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background: inherit;
+}
+
+table.dataTable thead th:last-child {
+  background: #f3f4f6;
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.06);
+}
+
+table.dataTable tbody td:last-child {
+  background: #fff;
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.04);
+}
+
+table.dataTable tbody tr:hover td:last-child,
+table.dataTable tbody tr:nth-child(even):hover td:last-child {
+  background: #f8fafc !important;
+}
+
+table.dataTable tbody tr:nth-child(even) td:last-child {
+  background: #fafbfc;
+}
+
+/* ── Info ── */
+div.dataTables_wrapper div.dataTables_info {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+  padding: 0;
+  border: none;
+}
+
+/* Bottom bar */
+.dt-bottom-bar {
+  padding-top: 10px;
+  width: 100%;
+  flex-wrap: nowrap !important;
+}
+
+/* ── Processing ── */
+div.dataTables_wrapper div.dataTables_processing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160px;
+  margin-left: -80px;
+  margin-top: -20px;
+  text-align: center;
+  padding: 8px 16px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  color: #4A7C59;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 10;
+}
+
+/* ── Pagination ── */
+div.dataTables_wrapper div.dataTables_paginate {
+  padding-top: 14px;
+  clear: both;
+}
+
+div.dataTables_wrapper div.dataTables_paginate ul.pagination {
+  margin: 0;
+  justify-content: flex-end;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+/* Bootstrap4 DataTables pagination: li.paginate_button.page-item > a.page-link */
+div.dataTables_wrapper div.dataTables_paginate .paginate_button.page-item>a.page-link,
+div.dataTables_wrapper div.dataTables_paginate .paginate_button.page-item>span.page-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  padding: 0 8px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  color: #6b7280 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+div.dataTables_wrapper div.dataTables_paginate .paginate_button.page-item:hover>a.page-link,
+div.dataTables_wrapper div.dataTables_paginate .paginate_button.page-item:hover>span.page-link {
+  background: #f3f4f6 !important;
+  color: #374151 !important;
+  border-color: #d1d5db !important;
+}
+
+div.dataTables_wrapper div.dataTables_paginate .paginate_button.page-item.active>a.page-link,
+div.dataTables_wrapper div.dataTables_paginate .paginate_button.page-item.active>span.page-link {
+  background: #4A7C59 !important;
+  border-color: #4A7C59 !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+div.dataTables_wrapper div.dataTables_paginate .paginate_button.page-item.disabled>a.page-link,
+div.dataTables_wrapper div.dataTables_paginate .paginate_button.page-item.disabled>span.page-link {
+  background: #f9fafb !important;
+  border-color: #e5e7eb !important;
+  color: #9ca3af !important;
+  cursor: default !important;
+  pointer-events: none !important;
+}
+
+/* ── Hide DataTable built-in buttons (toolbar handles export) ── */
+.dt-buttons {
+  display: none !important;
+}
+
+/* ── Table links ── */
+.table tbody td a {
+  color: #4A7C59;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.table tbody td a:hover {
+  color: #3d6548;
+  text-decoration: underline;
+}
+
+/* ── No card wrapper on datatable ── */
+div.dataTables_wrapper>.card {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* ── Responsive: keep top bar in one row, shrink search input ── */
+@media (max-width: 768px) {
+
+  div.dataTables_wrapper div.dataTables_filter label input[type="search"],
+  div.dataTables_wrapper div.dataTables_filter label input[type="text"] {
+    width: 160px !important;
+  }
+
+  div.dataTables_wrapper div.dataTables_filter .input-group,
+  div.dataTables_wrapper div.dataTables_filter .dt-search-group {
+    width: 160px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .dt-top-bar {
+    flex-wrap: nowrap !important;
+  }
+
+  div.dataTables_wrapper div.dataTables_filter label input[type="search"],
+  div.dataTables_wrapper div.dataTables_filter label input[type="text"] {
+    width: 120px !important;
+  }
+
+  div.dataTables_wrapper div.dataTables_filter .input-group,
+  div.dataTables_wrapper div.dataTables_filter .dt-search-group {
+    width: 120px !important;
+  }
+}
+
+/* ── scrollX: DataTables internal scroll wrappers ── */
+div.dataTables_wrapper div.dataTables_scroll {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+div.dataTables_wrapper div.dataTables_scrollHead {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+div.dataTables_wrapper div.dataTables_scrollBody {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow-x: auto !important;
+}
+
+div.dataTables_wrapper div.dataTables_scrollHeadInner {
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+div.dataTables_wrapper div.dataTables_scrollHeadInner table,
+div.dataTables_wrapper div.dataTables_scrollBody table {
+  margin-bottom: 0 !important;
+}

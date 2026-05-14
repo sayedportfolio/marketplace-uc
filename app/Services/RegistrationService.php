@@ -1,0 +1,353 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\RegistrationSession;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+
+/**
+ * RegistrationService
+ * 
+ * Manages the complete 4-step customer registration flow with email and phone OTP verification.
+ * 
+ * Task: 2.2 - Create RegistrationService
+ */
+class RegistrationService
+{
+    protected OTPService $otpService;
+
+    public function __construct(OTPService $otpService)
+    {
+        $this->otpService = $otpService;
+    }
+
+    /**
+     * Start registration with basic information and send email OTP
+     * 
+     * @param array $data
+     * @return RegistrationSession
+     * @throws \Exception
+     */
+    public function startRegistration(array $data): RegistrationSession
+    {
+        try {
+            DB::beginTransaction();
+
+            // Generate email OTP
+            $emailOtp = $this->otpService->generateOtp();
+            $emailOtpExpiresAt = now()->addMinutes(10);
+
+            // Create registration session
+            $registrationSession = RegistrationSession::create([
+                'id' => (string) Str::uuid(),
+                'type' => 'customer',
+                'first_name' => $data['first_name'],
+                'last_name' => $data['last_name'],
+                'email' => $data['email'],
+                'password_hash' => Hash::make($data['password']),
+                'date_of_birth' => $data['date_of_birth'],
+                'gender' => $data['gender'],
+                'postal_code' => $data['postal_code'],
+                'email_otp' => $emailOtp,
+                'email_otp_expires_at' => $emailOtpExpiresAt,
+                'email_otp_attempts' => 0,
+                'current_step' => 'basic_info',
+                'expires_at' => now()->addHours(24),
+            ]);
+
+            // Send email OTP
+            $this->otpService->sendEmailOtp($data['email'], $emailOtp);
+
+            DB::commit();
+
+            return $registrationSession;
+        } catch (ModelNotFoundException $e) {
+            DB::rollBack();
+            throw new \Exception('Registration session not found or has expired.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw new \Exception("We couldn't start your registration. Please try again.");
+        }
+    }
+
+    /**
+     * Verify email OTP and update registration session
+     * 
+     * @param string $registrationId
+     * @param string $otp
+     * @return bool
+     * @throws \Exception
+     */
+    public function verifyEmailOtp(string $registrationId, string $otp): bool
+    {
+        try {
+            $session = RegistrationSession::findOrFail($registrationId);
+
+            // Check if session has expired
+            if ($session->isExpired()) {
+                throw new \Exception("Registration session has expired");
+            }
+
+            // Check if email OTP has expired
+            if ($session->isEmailOtpExpired()) {
+                throw new \Exception("Email OTP has expired");
+            }
+
+            // Check if max attempts exceeded
+            if ($session->hasExceededEmailOtpAttempts()) {
+                throw new \Exception("Maximum OTP attempts exceeded. Please request a new OTP.");
+            }
+
+            // Validate OTP
+            if (!$this->otpService->validateOtp($session->email_otp, $otp, $session->email_otp_expires_at)) {
+                $session->incrementEmailOtpAttempts();
+                throw new \Exception("Invalid OTP");
+            }
+
+            // Update session
+            $session->update([
+                'current_step' => 'email_verification',
+                'email_verified_at' => now(),
+                'email_otp_attempts' => 0,
+            ]);
+
+            return true;
+        } catch (ModelNotFoundException $e) {
+            throw new \Exception('Registration session not found or has expired.');
+        } catch (\Exception $e) {
+            throw new \Exception($e->getMessage());
+        }
+    }
+
+    /**
+     * Submit phone number and send phone OTP
+     * 
+     * @param string $registrationId
+     * @param string $countryCode
+     * @param string $phoneNumber
+     * @return void
+     * @throws \Exception
+     */
+    public function submitPhoneNumber(string $registrationId, string $countryCode, string $phoneNumber): void
+    {
+        try {
+            DB::beginTransaction();
+
+            $session = RegistrationSession::findOrFail($registrationId);
+
+            // Check if session has expired
+            if ($session->isExpired()) {
+                throw new \Exception("Registration session has expired");
+            }
+
+            // Check if email is verified
+            if ($session->current_step !== 'email_verification') {
+                throw new \Exception("Email verification required before submitting phone number");
+            }
+
+            // Generate phone OTP
+            $phoneOtp = $this->otpService->generateOtp();
+            $phoneOtpExpiresAt = now()->addMinutes(10);
+
+            // Update session with phone info
+            $session->update([
+                'country_code' => $countryCode,
+                'phone_number' => $phoneNumber,
+                'phone_otp' => $phoneOtp,
+                'phone_otp_expires_at' => $phoneOtpExpiresAt,
+                'phone_otp_attempts' => 0,
+                'current_step' => 'phone_collection',
+            ]);
+
+            // Send phone OTP
+            $this->otpService->sendSmsOtp($phoneNumber, $phoneOtp);
+
+            DB::commit();
+        } catch (ModelNotFoundException $e) {
+            DB::rollBack();
+            throw new \Exception('Registration session not found or has expired.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw new \Exception($e->getMessage());
+        }
+    }
+
+    /**
+     * Verify phone OTP and create user account
+     * 
+     * @param string $registrationId
+     * @param string $otp
+     * @return User
+     * @throws \Exception
+     */
+    public function verifyPhoneOtpAndCreateUser(string $registrationId, string $otp): User
+    {
+        try {
+            DB::beginTransaction();
+
+            $session = RegistrationSession::findOrFail($registrationId);
+
+            // Check if session has expired
+            if ($session->isExpired()) {
+                throw new \Exception("Registration session has expired");
+            }
+
+            // Check if phone OTP has expired
+            if ($session->isPhoneOtpExpired()) {
+                throw new \Exception("Phone OTP has expired");
+            }
+
+            // Check if max attempts exceeded
+            if ($session->hasExceededPhoneOtpAttempts()) {
+                throw new \Exception("Maximum OTP attempts exceeded. Please request a new OTP.");
+            }
+
+            // Validate OTP
+            if (!$this->otpService->validateOtp($session->phone_otp, $otp, $session->phone_otp_expires_at)) {
+                $session->incrementPhoneOtpAttempts();
+                throw new \Exception("Invalid OTP");
+            }
+
+            // Create user account
+            $user = User::create([
+                'first_name' => $session->first_name,
+                'last_name' => $session->last_name,
+                'name' => $session->first_name . ' ' . $session->last_name,
+                'email' => $session->email,
+                'phone_number' => $session->phone_number,
+                'country_code' => $session->country_code,
+                'postal_code' => $session->postal_code,
+                'date_of_birth' => $session->date_of_birth,
+                'gender' => $session->gender,
+                'password' => $session->password_hash,
+                'registration_status' => 'active',
+                'phone_verified_at' => now(),
+                'email_verified_at' => now(),
+                'api_token' => $this->generateApiToken(),
+            ]);
+
+            // Assign default customer role
+            $user->assignRole('customer');
+
+            // Update session
+            $session->update([
+                'user_id' => $user->id,
+                'current_step' => 'phone_verification',
+                'phone_verified_at' => now(),
+            ]);
+
+            DB::commit();
+
+            return $user;
+        } catch (ModelNotFoundException $e) {
+            DB::rollBack();
+            throw new \Exception('Registration session not found or has expired.');
+        } catch (\Illuminate\Database\QueryException $e) {
+            DB::rollBack();
+            if ($e->errorInfo[1] === 1062) {
+                throw new \Exception('An account with this email address already exists. Please log in instead.');
+            }
+            throw new \Exception('Account could not be created. Please try again.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw new \Exception($e->getMessage());
+        }
+    }
+
+    /**
+     * Resend OTP for email or phone verification
+     * 
+     * @param string $registrationId
+     * @param string $otpType
+     * @return void
+     * @throws \Exception
+     */
+    public function resendOtp(string $registrationId, string $otpType): void
+    {
+        try {
+            DB::beginTransaction();
+
+            $session = RegistrationSession::findOrFail($registrationId);
+
+            // Check if session has expired
+            if ($session->isExpired()) {
+                throw new \Exception("Registration session has expired");
+            }
+
+            if ($otpType === 'email') {
+                // Check if can resend email OTP
+                if (!$session->canResendEmailOtp()) {
+                    throw new \Exception("Cannot resend email OTP at this time. Please wait before requesting another OTP.");
+                }
+
+                // Generate new email OTP
+                $emailOtp = $this->otpService->generateOtp();
+                $emailOtpExpiresAt = now()->addMinutes(10);
+
+                // Update session
+                $session->update([
+                    'email_otp' => $emailOtp,
+                    'email_otp_expires_at' => $emailOtpExpiresAt,
+                    'email_otp_attempts' => 0,
+                ]);
+
+                // Send email OTP
+                $this->otpService->sendEmailOtp($session->email, $emailOtp);
+            } elseif ($otpType === 'phone') {
+                // Check if can resend phone OTP
+                if (!$session->canResendPhoneOtp()) {
+                    throw new \Exception("Cannot resend phone OTP at this time. Please wait before requesting another OTP.");
+                }
+
+                // Generate new phone OTP
+                $phoneOtp = $this->otpService->generateOtp();
+                $phoneOtpExpiresAt = now()->addMinutes(10);
+
+                // Update session
+                $session->update([
+                    'phone_otp' => $phoneOtp,
+                    'phone_otp_expires_at' => $phoneOtpExpiresAt,
+                    'phone_otp_attempts' => 0,
+                ]);
+
+                // Send phone OTP
+                $this->otpService->sendSmsOtp($session->phone_number, $phoneOtp);
+            } else {
+                throw new \Exception("Invalid OTP type. Must be 'email' or 'phone'.");
+            }
+
+            DB::commit();
+        } catch (ModelNotFoundException $e) {
+            DB::rollBack();
+            throw new \Exception('Registration session not found or has expired.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw new \Exception($e->getMessage());
+        }
+    }
+
+    /**
+     * Clean up expired registration sessions
+     * 
+     * @return int Number of sessions deleted
+     */
+    public function cleanupExpiredSessions(): int
+    {
+        return RegistrationSession::expired()->delete();
+    }
+
+    /**
+     * Generate a 60-character API token
+     * 
+     * @return string
+     */
+    protected function generateApiToken(): string
+    {
+        return Str::random(60);
+    }
+}

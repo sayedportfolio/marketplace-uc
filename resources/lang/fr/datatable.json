@@ -1,0 +1,32 @@
+{
+    "sEmptyTable": "Aucune donnÃƒÂ©e disponible dans le tableau",
+    "sInfo": "Affichage de l'ÃƒÂ©lÃƒÂ©ment _START_ ÃƒÂ  _END_ sur _TOTAL_ ÃƒÂ©lÃƒÂ©ments",
+    "sInfoEmpty": "Affichage de l'ÃƒÂ©lÃƒÂ©ment 0 ÃƒÂ  0 sur 0 ÃƒÂ©lÃƒÂ©ment",
+    "sInfoFiltered": "(filtrÃƒÂ© ÃƒÂ  partir de _MAX_ ÃƒÂ©lÃƒÂ©ments au total)",
+    "sInfoPostFix": "",
+    "sInfoThousands": ",",
+    "sLengthMenu": "Afficher _MENU_ ÃƒÂ©lÃƒÂ©ments",
+    "sLoadingRecords": "Chargement...",
+    "sProcessing": "Traitement...",
+    "sSearch": "Rechercher :",
+    "sZeroRecords": "Aucun ÃƒÂ©lÃƒÂ©ment correspondant trouvÃƒÂ©",
+    "oPaginate": {
+        "sFirst": "Premier",
+        "sLast": "Dernier",
+        "sNext": "Suivant",
+        "sPrevious": "PrÃƒÂ©cÃƒÂ©dent"
+    },
+    "oAria": {
+        "sSortAscending": ": activer pour trier la colonne par ordre croissant",
+        "sSortDescending": ": activer pour trier la colonne par ordre dÃƒÂ©croissant"
+    },
+    "select": {
+        "rows": {
+            "0": "Aucune ligne sÃƒÂ©lectionnÃƒÂ©e",
+            "1": "1 ligne sÃƒÂ©lectionnÃƒÂ©e",
+            "_": "%d lignes sÃƒÂ©lectionnÃƒÂ©es"
+        }
+    }
+}
+
+

@@ -1,0 +1,50 @@
+/* HandyKea Primary Theme Color Overrides */
+
+/* Navbar background */
+.navbar-primary,
+.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+.breadcrumb-item>a,
+.card .card-header .nav-link:not(.active),
+.form-group a:not(.btn),
+.nav-pills .nav-link.selected,
+.page-link,
+footer a:not(.btn) {
+    color: var(--primary) !important;
+}
+
+.breadcrumb-item>a:hover,
+.card .card-header .nav-link:not(.active):hover,
+.form-group a:not(.btn):hover,
+.nav-pills .nav-link:not(.active):hover,
+.page-link:hover,
+footer a:not(.btn):hover {
+    color: var(--primary-hover) !important;
+}
+
+.card .nav-pills .nav-link.active,
+.card .nav-pills .show>.nav-link,
+.dropdown-menu>a.dropdown-item.active,
+.dropdown-menu>a.dropdown-item:active,
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: var(--primary) !important;
+    color: white !important;
+}
+
+.select2-container--bootstrap4.select2-container--focus .select2-selection {
+    border-color: rgba(var(--primary-rgb), 0.3);
+    box-shadow: none;
+}
+
+.page-link:focus {
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2);
+}
+
+.page-item.active .page-link,
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+    color: white !important;
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
